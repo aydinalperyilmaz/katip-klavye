@@ -9,7 +9,7 @@
 <meta property="og:title" content="Zayıf Tuş ve Hatalı Kelime Çalışması | Kâtip Klavye">
 <meta property="og:description" content="En çok hata yaptığınız tuşları ve kelimeleri görün; yalnızca onlarla çalışın.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="app.css?v=c51c4c5b">
+<link rel="stylesheet" href="app.css?v=cc603dda">
 </head>
 <body data-site="1" data-bolum="hata" >
 <script>(function(){var k=true;try{var t=JSON.parse(localStorage.getItem('katipKlavye_v1')||'{}');k=!(t.temaV&&t.tema==='acik');}catch(e){}if(k)document.body.classList.add('koyu');})();</script>
@@ -67,7 +67,7 @@
   <button class="secenek" data-git="kelime"><b>Kelime Egzersizi</b><span class="soluk">Hukuk terimleri ve uzun kelimeleri art arda tekrar.</span></button>
   <button class="secenek" data-git="hata"><b>Zayıf Tuş ve Kelime</b><span class="soluk">En çok hata yaptığınız tuş ve kelimelerle çalışma.</span></button>
   <button class="secenek" data-git="okuma"><b>Hızlı Okuma</b><span class="soluk">Okuma hızı testi ve kelime akışı egzersizi.</span></button>
-  <button class="secenek" data-git="oyun"><b>Oyunlar</b><span class="soluk">Kelime Yağmuru ve Rakiple Yarış.</span></button>
+  <button class="secenek" data-git="oyun"><b>Oyunlar</b><span class="soluk">Uzay Savunması, Adliye Rallisi ve Rakiple Yarış.</span></button>
   <button class="secenek" data-git="taban"><b>Hangi adliye kaç kelime ve kaç KPSS ile kapattı?</b><span class="soluk">Kelime sayınızı ve KPSS puanınızı yazın; hangi adliyelere yettiğini görün.</span></button>
   <button class="secenek" data-git="ist"><b>İstatistik</b><span class="soluk">Gelişim grafiği, en iyi ve ortalama sonuçlar.</span></button>
  </div>
@@ -237,7 +237,7 @@
  <div class="kart"><h2>Oyunlar</h2>
   <p style="margin:-4px 0 12px"><label style="display:inline-flex;gap:8px;align-items:center">Hangi klavyeyi çalışıyorsunuz? <select class="oyKl" title="Bilgisayarınız hangi ayarda olursa olsun seçtiğiniz düzenle oynarsınız."><option value="F">F klavye</option><option value="Q">Q klavye</option></select></label> <span class="soluk">Bilgisayarınızın ayarını değiştirmeniz gerekmez; tuşlar seçtiğiniz düzene göre çalışır. Her düzenin bölümleri ve yıldızları ayrıdır.</span></p>
   <div class="izgara">
-   <div class="secenek" style="cursor:default"><b>Kelime Yağmuru</b><span class="soluk">Kelimeler yukarıdan düşer. Yere değmeden yazın. Üç kelime kaçırırsanız oyun biter; her 10 kelimede hız artar.</span><p><button class="btn" id="yBasla">Oyunu başlat</button></p></div>
+   <div class="secenek" style="cursor:default"><b>Adliye Rallisi</b><span class="soluk">Sınav metnini kesintisiz yazarak arabanızı sürün. 4 lig, 24 yarış: rakipler 15 kelimeden 140 kelimeye kadar hızlanır. Sınavdaki gibi cümle yazdırır; bütün harfleri öğrenenler içindir.</span><p><button class="btn" id="ralBasla">Liglere bak</button></p><button id="yBasla" hidden></button></div>
    <div class="secenek" style="cursor:default"><b>Uzay Savunması</b><span class="soluk">Klavye derslerinin oyun hâli. İlk 14 bölümde tuşları sırayla öğrenirsiniz: her bölümde yalnızca o ana kadar öğrendiğiniz harfler gelir, ekrandaki klavye hangi parmakla basacağınızı gösterir. Sonraki bölümler hız, sınav kelimeleri ve hukuk terimleridir. Bölümler ders programına işlenir.</span><p><button class="btn" id="uBasla">Bölümlere başla</button> <button class="btn gri" id="uSonsuz">Sonsuz mod</button></p></div>
    <div class="secenek" style="cursor:default"><b>Rakiple Yarış</b><span class="soluk">Sabit hızda yazan bir rakibe karşı 60 kelimelik metni önce bitirin. Yanlış kelimeyi düzeltmeden ilerleyemezsiniz.</span>
     <div class="satir" style="margin-top:10px"><label>Rakip hızı<select id="rHiz"><option value="20">20 kelime/dk (kolay)</option><option value="30" selected>30 kelime/dk (baraj hızı)</option><option value="40">40 kelime/dk</option><option value="50">50 kelime/dk</option><option value="65">65 kelime/dk (zor)</option></select></label><button class="btn" id="rBasla">Yarışı başlat</button></div></div>
@@ -251,6 +251,14 @@
   <div id="uSahne"><canvas id="uTuval" width="1200" height="480"></canvas><div id="uOrt" class="uOrt" hidden></div></div>
   <div id="uKlv" class="uKlv" hidden></div>
   <div class="ust2" style="margin:10px 0 0"><span>Bir harf yazın: gemi kilitlenir · Geri tuşu kilidi bırakır · Enter: şok dalgası (dolunca) · Esc: duraklat</span></div>
+ </div>
+ <div class="kart" id="rKart" hidden>
+  <div class="ust2"><span>Adliye Rallisi · <b id="rLigAd"></b></span><span><select class="oyKl" title="Tuşlar seçtiğiniz düzene göre çalışır."><option value="F">F klavye</option><option value="Q">Q klavye</option></select> <button class="btn kucuk" id="rHar">Ligler</button> <button class="btn kucuk" id="rYeni">Yeniden başlat</button> <button class="btn kucuk" id="rTam">Tam ekran</button></span></div>
+  <div id="rHarita" class="uHarita"></div>
+  <div id="rOyun" hidden><div class="uHud"><div>Sıra<b id="rSira">1 / 4</b></div><div>Hız<b id="ralHiz">0</b></div><div>Doğruluk<b id="rAcc">%100</b></div></div>
+   <div id="rSahne" style="position:relative"><canvas id="rTuval" width="1200" height="420"></canvas><div id="rOrt" class="uOrt" hidden></div></div>
+   <div id="rMetin" class="rMetin"></div>
+   <div class="ust2" style="margin:10px 0 0"><span>Metni yazın: doğru tuş arabayı ilerletir, yanlış tuş yavaşlatır · 25 doğru tuş üst üste: nitro</span></div></div>
  </div>
  <div class="kart" id="yKart" hidden><h2>Kelime Yağmuru</h2>
   <div class="sayac"><div>Puan<b id="yPuan">0</b></div><div>Can<b id="yCan">3</b></div><div>Seviye<b id="ySev">1</b></div><div>Rekor<b id="yRekor">0</b></div></div>
@@ -397,6 +405,6 @@
 </main>
 <footer>Kâtip Klavye bağımsız bir çalışma aracıdır; herhangi bir resmî kurumla bağlantısı yoktur. Özgün metinler çalışma amacıyla yazılmış kurgusal örneklerdir.<span id="cikNot" hidden> “Çıkmış” etiketli metinler Adalet Bakanlığı Personel Genel Müdürlüğünün yayımladığı uygulamalı sınav metinleridir.</span><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p></footer>
 <script src="veri-metinler.js?v=672fb9ac"></script>
-<script src="app.js?v=f8531363"></script>
+<script src="app.js?v=b68362d1"></script>
 </body>
 </html>
