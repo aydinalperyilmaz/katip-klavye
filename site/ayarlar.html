@@ -34,6 +34,7 @@
   <a data-s="ist" href="istatistik.html">İstatistik</a>
   <a data-s="arac" href="araclar.html">Araçlar</a>
   <a data-s="maas" href="memur-maasi-ne-eder.html">Memur maaşın ne eder?</a>
+  <a data-s="sure" href="adli-sure-hesaplama.html">Adli süre hesapla</a>
   <a data-s="ayar" href="ayarlar.html" class="on">Ayarlar</a>
   <button id="temaDugme" class="temaD" style="margin-top:10px;opacity:.9">Aydınlık mod</button>
  </nav>
@@ -328,6 +329,24 @@
   <p><button class="btn kir" id="istSil">Tüm geçmişi sil</button></p></div>
 </section>
 
+<section id="sure" hidden><div class="kart"><h2 style="margin-top:0">Adli süre hesaplayıcı</h2>
+<p class="soluk">Tebliğ tarihini girin; istinaf, temyiz, itiraz ve cevap sürelerinin son gününü adli tatil, hafta sonu ve resmî tatiller hesaba katılarak görün. Bilgi amaçlıdır; kesin süre için dosyanızı ve UYAP'ı kontrol edin.</p>
+<div class="sbAyar" style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end">
+ <label>Yargı kolu<select id="srAlan"><option value="hukuk">Hukuk (HMK)</option><option value="ceza">Ceza (CMK)</option><option value="icra">İcra (İİK)</option><option value="idari">İdari yargı (İYUK)</option></select></label>
+ <label>İşlem<select id="srIslem"></select></label>
+ <label><span id="srTarihEt">Tebliğ tarihi</span><input type="date" id="srTarih"></label>
+</div>
+<p style="margin-top:12px"><label class="yatay"><input type="checkbox" id="srEteb"> E-tebligat (girdiğim tarih, tebligatın elektronik adrese ulaştığı tarih)</label></p>
+<p><label class="yatay"><input type="checkbox" id="srIstisna"> <span id="srIstisnaEt">Adli tatilde de görülen iş (süre uzamaz)</span></label></p>
+<p><button class="btn" id="srHesapla">Son günü hesapla</button></p>
+<div id="srSonuc"></div></div>
+<div class="kart"><h3 style="margin-top:0">Hesap hangi kurallarla yapılıyor?</h3><ul>
+<li><b>Hafta ile verilen süre</b>, tebliğ gününe karşılık gelen günde biter. <b>Gün ile verilen sürede</b> tebliğ günü sayılmaz.</li>
+<li><b>Adli tatil</b> her yıl 20 Temmuz - 31 Ağustos arasıdır. Son gün tatile rastlarsa hukuk işlerinde süre 7 Eylül'e (HMK m.104), idari yargıda 7 Eylül'e (İYUK m.8/3), ceza işlerinde 3 Eylül'e (CMK m.331/4) uzar. İcra takiplerinde adli tatil uzaması uygulanmaz.</li>
+<li>Son gün <b>cumartesi, pazar ya da resmî tatile</b> rastlarsa süre izleyen ilk iş gününde biter.</li>
+<li><b>E-tebligat</b>, elektronik adrese ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır.</li>
+<li>Kuralın tartışmalı olduğu durumlarda araç <b>erken olan tarihi</b> gösterir ve ayrıca uyarır.</li></ul>
+<p class="soluk">Bu araç hukuki danışmanlık değildir. Süreler kanun değişikliği, özel kanun hükmü ya da dosyanın niteliğine göre farklı olabilir. Kararınızın altındaki kanun yolu açıklamasını ve güncel mevzuatı esas alın.</p></div></section>
 <section id="maas" hidden><div class="kart"><h2 style="margin-top:0">Memur maaşın ne eder?</h2><p class="soluk">Maaşının kaç gram altın, kaç dolar ettiğini ve Ocak'tan beri ne kadar eridiğini gör. </p><p><a class="btn" href="https://maas.katipklavyesi.com/?yukle=1" target="_blank" rel="noopener">Uygulamayı telefona indir</a> <a class="btn gri" href="https://maas.katipklavyesi.com/" target="_blank" rel="noopener">Tam ekran aç</a></p></div><iframe id="maasCerceve" title="Maaşın Ne Eder hesaplayıcısı" loading="lazy" style="width:100%;height:1400px;border:0;border-radius:14px;display:block;background:transparent"></iframe></section>
 <section id="ayar" hidden>
  <div class="kart"><h2>Ayarlar</h2>
@@ -347,6 +366,6 @@
 </main>
 <footer>Kâtip Klavye bağımsız bir çalışma aracıdır; herhangi bir resmî kurumla bağlantısı yoktur. Özgün metinler çalışma amacıyla yazılmış kurgusal örneklerdir.<span id="cikNot" hidden> “Çıkmış” etiketli metinler Adalet Bakanlığı Personel Genel Müdürlüğünün yayımladığı uygulamalı sınav metinleridir.</span><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p></footer>
 <script src="veri-metinler.js?v=672fb9ac"></script>
-<script src="app.js?v=b4295b1d"></script>
+<script src="app.js?v=855ff423"></script>
 </body>
 </html>

@@ -221,6 +221,7 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
   <button data-s="ist">İstatistik</button>
   <button data-s="arac">Araçlar</button>
   <button data-s="maas">Memur maaşın ne eder?</button>
+  <button data-s="sure">Adli süre hesapla</button>
   <button data-s="ayar">Ayarlar</button>
   <button id="temaDugme" class="temaD" style="margin-top:10px;opacity:.9">Aydınlık mod</button>
  </nav>
@@ -515,6 +516,24 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
   <p><button class="btn kir" id="istSil">Tüm geçmişi sil</button></p></div>
 </section>
 
+<section id="sure" hidden><div class="kart"><h2 style="margin-top:0">Adli süre hesaplayıcı</h2>
+<p class="soluk">Tebliğ tarihini girin; istinaf, temyiz, itiraz ve cevap sürelerinin son gününü adli tatil, hafta sonu ve resmî tatiller hesaba katılarak görün. Bilgi amaçlıdır; kesin süre için dosyanızı ve UYAP'ı kontrol edin.</p>
+<div class="sbAyar" style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end">
+ <label>Yargı kolu<select id="srAlan"><option value="hukuk">Hukuk (HMK)</option><option value="ceza">Ceza (CMK)</option><option value="icra">İcra (İİK)</option><option value="idari">İdari yargı (İYUK)</option></select></label>
+ <label>İşlem<select id="srIslem"></select></label>
+ <label><span id="srTarihEt">Tebliğ tarihi</span><input type="date" id="srTarih"></label>
+</div>
+<p style="margin-top:12px"><label class="yatay"><input type="checkbox" id="srEteb"> E-tebligat (girdiğim tarih, tebligatın elektronik adrese ulaştığı tarih)</label></p>
+<p><label class="yatay"><input type="checkbox" id="srIstisna"> <span id="srIstisnaEt">Adli tatilde de görülen iş (süre uzamaz)</span></label></p>
+<p><button class="btn" id="srHesapla">Son günü hesapla</button></p>
+<div id="srSonuc"></div></div>
+<div class="kart"><h3 style="margin-top:0">Hesap hangi kurallarla yapılıyor?</h3><ul>
+<li><b>Hafta ile verilen süre</b>, tebliğ gününe karşılık gelen günde biter. <b>Gün ile verilen sürede</b> tebliğ günü sayılmaz.</li>
+<li><b>Adli tatil</b> her yıl 20 Temmuz - 31 Ağustos arasıdır. Son gün tatile rastlarsa hukuk işlerinde süre 7 Eylül'e (HMK m.104), idari yargıda 7 Eylül'e (İYUK m.8/3), ceza işlerinde 3 Eylül'e (CMK m.331/4) uzar. İcra takiplerinde adli tatil uzaması uygulanmaz.</li>
+<li>Son gün <b>cumartesi, pazar ya da resmî tatile</b> rastlarsa süre izleyen ilk iş gününde biter.</li>
+<li><b>E-tebligat</b>, elektronik adrese ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır.</li>
+<li>Kuralın tartışmalı olduğu durumlarda araç <b>erken olan tarihi</b> gösterir ve ayrıca uyarır.</li></ul>
+<p class="soluk">Bu araç hukuki danışmanlık değildir. Süreler kanun değişikliği, özel kanun hükmü ya da dosyanın niteliğine göre farklı olabilir. Kararınızın altındaki kanun yolu açıklamasını ve güncel mevzuatı esas alın.</p></div></section>
 <section id="maas" hidden><div class="kart"><h2 style="margin-top:0">Memur maaşın ne eder?</h2><p class="soluk">Maaşının kaç gram altın, kaç dolar ettiğini ve Ocak'tan beri ne kadar eridiğini gör. </p><p><a class="btn" href="https://maas.katipklavyesi.com/?yukle=1" target="_blank" rel="noopener">Uygulamayı telefona indir</a> <a class="btn gri" href="https://maas.katipklavyesi.com/" target="_blank" rel="noopener">Tam ekran aç</a></p></div><iframe id="maasCerceve" title="Maaşın Ne Eder hesaplayıcısı" loading="lazy" style="width:100%;height:1400px;border:0;border-radius:14px;display:block;background:transparent"></iframe></section>
 <section id="ayar" hidden>
  <div class="kart"><h2>Ayarlar</h2>
@@ -604,10 +623,52 @@ function goster(id){
  [].forEach.call(document.querySelectorAll('nav [data-s]'),function(b){var ds=b.getAttribute('data-s');b.classList.toggle('on',ds===id||(ds==='ders'&&id==='harf')||(ds==='sinav'&&(id==='serbest'||id==='sinavayar')));});
  if(id!=='calis')durdur(); if(id!=='harf')hfDur(); if(id!=='serbest'){sbDur();document.body.classList.remove('sinavmod');} document.querySelector('nav').classList.remove('acik'); if(id!=='oyun'){yDur();uDur();} if(id!=='okuma')akDur(); if(id==='arac')aracCiz(); if(id==='taban')tabanCiz(true);
  if(id==='maas')maasCiz();
+ if(id==='sure')sureKur();
  if(id==='ana')anaCiz(); if(id==='sinavayar')sinavCiz(); if(id==='ders'){dersCiz();adimCiz();} if(id==='hata')hataCiz(); if(id==='ist')istCiz(); if(id==='ayar')ayarCiz();
  var sm=$('seoMetin');if(sm){var sbol=document.body.getAttribute('data-bolum');sm.hidden=id!==(sbol==='sinav'?'serbest':sbol);}
  window.scrollTo(0,0);
 }
+/* ---- Adli süre hesaplayıcı ---- */
+var SRK={hukuk:[['İstinaf başvurusu',2,'h','İlamın tebliğ tarihi','HMK m.345',''],['Temyiz başvurusu',2,'h','Bölge adliye mahkemesi kararının tebliğ tarihi','HMK m.361',''],['Cevap dilekçesi',2,'h','Dava dilekçesinin tebliğ tarihi','HMK m.127','Süre içinde istenirse mahkeme ek süre verebilir.'],['Bilirkişi raporuna itiraz',2,'h','Raporun tebliğ tarihi','HMK m.281',''],['İstinaf dilekçesine cevap',2,'h','İstinaf dilekçesinin tebliğ tarihi','HMK m.347/2','']],
+ceza:[['İtiraz',2,'h','Kararı öğrenme tarihi','CMK m.268/1',''],['İstinaf başvurusu',2,'h','Gerekçeli kararın tebliğ tarihi','CMK m.273/1','İki haftalık süre 1 Haziran 2024 ve sonrasında verilen kararlar içindir. Daha eski kararlarda süre farklıdır.'],['Temyiz başvurusu',2,'h','Gerekçeli kararın tebliğ tarihi','CMK m.291/1','İki haftalık süre 1 Haziran 2024 ve sonrasında verilen kararlar içindir. Daha eski kararlarda süre farklıdır.'],['Eski hâle getirme',2,'h','Engelin kalktığı tarih','CMK m.41/1','']],
+icra:[['Ödeme emrine itiraz (ilamsız takip)',7,'g','Ödeme emrinin tebliğ tarihi','İİK m.62','İtiraz icra dairesine yapılır.'],['Kambiyo takibinde itiraz',5,'g','Ödeme emrinin tebliğ tarihi','İİK m.168','İtiraz icra dairesine değil icra mahkemesine yapılır.'],['Şikâyet',7,'g','İşlemi öğrenme tarihi','İİK m.16',''],['İcra mahkemesi kararına istinaf',2,'h','Kararın tefhim ya da tebliğ tarihi','İİK m.363','Bazı kaynaklarda eski on günlük süre yazıyor. Kararınızdaki kanun yolu açıklamasını mutlaka kontrol edin.']],
+idari:[['Dava açma (idare mahkemesi, Danıştay)',60,'g','İşlemin tebliğ tarihi','İYUK m.7',''],['Dava açma (vergi mahkemesi)',30,'g','İşlemin tebliğ tarihi','İYUK m.7','Özel kanunlarda farklı süreler olabilir.'],['İstinaf başvurusu',30,'g','Kararın tebliğ tarihi','İYUK m.45',''],['Temyiz başvurusu',30,'g','Kararın tebliğ tarihi','İYUK m.46','']]};
+var SRSABIT=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'],SRDINI={2025:['03-30','03-31','04-01','06-06','06-07','06-08','06-09'],2026:['03-20','03-21','03-22','05-27','05-28','05-29','05-30'],2027:['03-09','03-10','03-11','05-16','05-17','05-18','05-19']},SRYARIM={2025:['03-29','06-05','10-28'],2026:['03-19','05-26','10-28'],2027:['03-08','05-15','10-28']};
+var SRGUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],SRAY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function srT(y,m,g){return new Date(Date.UTC(y,m,g));}
+function srEkle(t,n){return new Date(t.getTime()+n*864e5);}
+function srYaz(t){return t.getUTCDate()+' '+SRAY[t.getUTCMonth()]+' '+t.getUTCFullYear()+' '+SRGUN[t.getUTCDay()];}
+function srMG(t){return ('0'+(t.getUTCMonth()+1)).slice(-2)+'-'+('0'+t.getUTCDate()).slice(-2);}
+function srTatilMi(t){var g=t.getUTCDay();if(g===6)return 'cumartesi';if(g===0)return 'pazar';var k=srMG(t);if(SRSABIT.indexOf(k)>=0)return 'resmî tatil';var d=SRDINI[t.getUTCFullYear()];if(d&&d.indexOf(k)>=0)return 'bayram tatili';return '';}
+function srAdliTatil(t){var y=t.getUTCFullYear();return t>=srT(y,6,20)&&t<=srT(y,7,31);}
+function sureHesap(alan,ix,tarih,eteb,istisna){var k=SRK[alan][ix],ad=[],uy=[],bas=tarih;
+ if(eteb){bas=srEkle(tarih,5);ad.push('E-tebligat '+srYaz(tarih)+' günü adrese ulaştı; izleyen beşinci günün sonunda, yani <b>'+srYaz(bas)+'</b> günü tebliğ edilmiş sayılır.');}
+ else ad.push('Başlangıç: <b>'+srYaz(bas)+'</b> ('+k[3].toLocaleLowerCase('tr')+').');
+ var son=srEkle(bas,k[2]==='h'?k[1]*7:k[1]);
+ ad.push('Süre: '+k[1]+(k[2]==='h'?' hafta':' gün')+' ('+k[4]+'). '+(k[2]==='h'?'Hafta ile verilen süre başlangıç gününe karşılık gelen günde biter':'Başlangıç günü sayılmaz')+': <b>'+srYaz(son)+'</b>.');
+ if(srAdliTatil(son)){var y=son.getUTCFullYear();
+  if(alan==='icra')ad.push('Son gün adli tatile rastlıyor; icra takiplerinde adli tatil uzaması uygulanmaz, süre uzamadı.');
+  else if(istisna)ad.push('Son gün adli tatile rastlıyor; '+(alan==='ceza'?'tutuklu iş':'adli tatilde görülen iş')+' olarak işaretlediğiniz için süre uzatılmadı.');
+  else if(alan==='ceza'){son=srT(y,8,3);ad.push('Son gün adli tatile rastlıyor; süre tatilin bittiği günden itibaren üç gün uzar (CMK m.331/4): <b>'+srYaz(son)+'</b>.');}
+  else{son=srT(y,8,7);if(alan==='hukuk')uy.push('Adli tatil uzamasında son günün 7 Eylül mü 8 Eylül mü olduğu konusunda farklı kararlar vardır. Araç erken olan 7 Eylül\'ü gösteriyor.');ad.push('Son gün adli tatile rastlıyor; süre '+(alan==='idari'?'yedi gün uzar (İYUK m.8/3)':'tatilin bittiği günden itibaren bir hafta uzar (HMK m.104)')+': <b>'+srYaz(son)+'</b>.');}
+ }else if(alan==='ceza'&&!istisna&&srAdliTatil(bas))uy.push('Tebliğ adli tatil içinde yapılmış, son gün ise tatilin dışında kalıyor. CMK m.331/4 "adli tatile rastlayan süreler işlemez" dediği için sürenin daha geç bittiğini kabul eden kararlar vardır. Araç erken olan tarihi gösteriyor; bu tarihi esas almanız güvenlidir.');
+ var n=0,ilk=son,ned;while((ned=srTatilMi(son))&&n<15){son=srEkle(son,1);n++;}
+ if(n)ad.push(srYaz(ilk)+' günü '+srTatilMi(ilk)+' olduğu için süre izleyen ilk iş gününe kayar: <b>'+srYaz(son)+'</b>.');
+ var yr=SRYARIM[son.getUTCFullYear()];if(yr&&yr.indexOf(srMG(son))>=0)uy.push('Son gün yarım gün tatile (arife ya da 28 Ekim) rastlıyor. Bu günlerde sürenin uzayıp uzamadığı tartışmalıdır; işlemi o gün öğleden önce yapın.');
+ [bas,son].forEach(function(t){if(!SRDINI[t.getUTCFullYear()]&&uy.indexOf('dini')<0){uy.push('dini');}});
+ var di=uy.indexOf('dini');if(di>=0)uy[di]=son.getUTCFullYear()+' yılının dinî bayram tarihleri araçta kayıtlı değil (kayıtlı yıllar: 2025-2027). Son gün bir bayram gününe rastlıyorsa süre izleyen ilk iş gününe kayar; takvimden kontrol edin.';
+ if(son.getUTCFullYear()===2027&&son.getUTCMonth()===4&&son.getUTCDate()>=17&&son.getUTCDate()<=21)uy.push('2027 Kurban Bayramı günleri için kaynaklar arasında bir günlük fark var; Diyanet takviminden kontrol edin.');
+ if(k[5])uy.push(k[5]);
+ return {son:son,adim:ad,uyari:uy,kural:k};}
+function sureDoldur(){var a=$('srAlan').value;$('srIslem').innerHTML=SRK[a].map(function(k,i){return '<option value="'+i+'">'+esc(k[0])+' ('+k[1]+(k[2]==='h'?' hafta':' gün')+')</option>';}).join('');sureEtiket();}
+function sureEtiket(){var a=$('srAlan').value,k=SRK[a][Number($('srIslem').value)||0];$('srTarihEt').textContent=$('srEteb').checked?'E-tebligatın adrese ulaştığı tarih':k[3];$('srIstisnaEt').textContent=a==='ceza'?'Tutuklu iş (süre adli tatilde de işler)':'Adli tatilde de görülen iş (süre uzamaz)';$('srIstisna').parentNode.parentNode.hidden=a==='icra';}
+var sureHazir=false;function sureKur(){if(sureHazir)return;sureHazir=true;sureDoldur();
+ $('srAlan').addEventListener('change',function(){sureDoldur();$('srSonuc').innerHTML='';});$('srIslem').addEventListener('change',sureEtiket);$('srEteb').addEventListener('change',sureEtiket);
+ $('srHesapla').addEventListener('click',function(){var v=$('srTarih').value,m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m){$('srSonuc').innerHTML='<p class="uyari">Önce tarihi seçin.</p>';return;}
+  var r=sureHesap($('srAlan').value,Number($('srIslem').value)||0,srT(+m[1],+m[2]-1,+m[3]),$('srEteb').checked,$('srIstisna').checked&&$('srAlan').value!=='icra');
+  var b=new Date(),bug=srT(b.getFullYear(),b.getMonth(),b.getDate()),kal=Math.round((r.son-bug)/864e5);
+  $('srSonuc').innerHTML='<div class="kart" style="margin-top:14px;border:2px solid var(--ana2)"><div class="soluk">'+esc(r.kural[0])+' için son gün</div><div style="font-size:28px;font-weight:800;margin:6px 0">'+srYaz(r.son)+'</div><div class="soluk">'+(kal>0?'Bugünden itibaren '+kal+' gün kaldı.':kal===0?'Son gün bugün.':'Bu tarih '+(-kal)+' gün önce geçti.')+' Son günü beklemeyin; fiziki başvuruda mesai saatine dikkat edin.</div>'+
+   '<h3>Hesap adımları</h3><ol>'+r.adim.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'+(r.uyari.length?'<h3>Dikkat</h3><ul>'+r.uyari.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+'<p class="soluk">Bilgi amaçlıdır, hukuki danışmanlık değildir. Kararınızdaki kanun yolu açıklamasını ve dosyanızı esas alın.</p></div>';});}
 var maasTema='';function maasCiz(){var c=$('maasCerceve'),t=document.body.classList.contains('koyu')?'koyu':'acik';if(c&&t!==maasTema){maasTema=t;c.src='https://maas.katipklavyesi.com/?gom=1&tema='+t;}}
 window.addEventListener('message',function(e){if(e.origin!=='https://maas.katipklavyesi.com'||!e.data||typeof e.data.mneH!=='number')return;var c=$('maasCerceve');if(c)c.style.height=Math.max(600,Math.min(20000,e.data.mneH))+'px';});
 function durdur(){if(zamanlayici){clearInterval(zamanlayici);zamanlayici=null;}}
