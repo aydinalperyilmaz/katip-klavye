@@ -67,7 +67,7 @@ function goster(id){
  if(id==='maas')maasCiz();
  if(id==='sure')sureKur();
  if(id==='dilekce')dilekceKur();
- if(id==='ana')anaCiz(); if(id==='sinavayar')sinavCiz(); if(id==='ders'){dersCiz();adimCiz();} if(id==='hata')hataCiz(); if(id==='ist')istCiz(); if(id==='ayar')ayarCiz();
+ if(id==='ana')anaCiz(); if(id==='oyun')oyKlYaz(); if(id==='sinavayar')sinavCiz(); if(id==='ders'){dersCiz();adimCiz();} if(id==='hata')hataCiz(); if(id==='ist')istCiz(); if(id==='ayar')ayarCiz();
  var sm=$('seoMetin');if(sm){var sbol=document.body.getAttribute('data-bolum');sm.hidden=id!==(sbol==='sinav'?'serbest':sbol);}
  window.scrollTo(0,0);
 }
@@ -641,10 +641,13 @@ $('sbRast').addEventListener('click',function(){var ic=sbSetIc();sbMetinAc(ic[Ma
 $('sbSureSec').addEventListener('change',function(){d.sure=Number(this.value);kaydet();if(sonSb)sbBasla(sonSb.ad,sonSb.w,sonSb.idx);});
 $('sbTur').addEventListener('change',function(){d.sinavTur=this.value;kaydet();$('sbGiris').focus();});
 $('sbTip').addEventListener('change',function(){d.sbTip=this.value;kaydet();sbGorunum();});
-$('sbKlavye').addEventListener('change',function(){d.sbKl=this.value;kaydet();$('sbGiris').focus();});
-$('sbGiris').addEventListener('keydown',function(e){var k=d.sbKl;if((k!=='F'&&k!=='Q')||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!e.code)return;var ch=null;for(var r=0;r<3;r++){var i=KOD[r].indexOf(e.code);if(i>=0){ch=DUZEN[k][r].charAt(i);break;}}if(!ch)return;
+$('sbKlavye').addEventListener('change',function(){d.sbKl=this.value;kaydet();oyKlYaz();$('sbGiris').focus();});
+function oyKlYaz(){var v=d.sbKl==='F'||d.sbKl==='Q'?d.sbKl:'os';[].forEach.call(document.querySelectorAll('.oyKl'),function(e){e.value=v;});}
+[].forEach.call(document.querySelectorAll('.oyKl'),function(e){e.addEventListener('change',function(){d.sbKl=this.value;kaydet();oyKlYaz();this.blur();});e.addEventListener('keydown',function(ev){ev.stopPropagation();});});
+function klCevir(e){var k=d.sbKl;if((k!=='F'&&k!=='Q')||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!e.code)return;var ch=null;for(var r=0;r<3;r++){var i=KOD[r].indexOf(e.code);if(i>=0){ch=DUZEN[k][r].charAt(i);break;}}if(!ch)return;
  var buyuk=e.shiftKey;try{if(e.getModifierState&&e.getModifierState('CapsLock'))buyuk=!buyuk;}catch(x){}if(buyuk)ch=ch.toLocaleUpperCase('tr');e.preventDefault();
- var ok=false;try{ok=document.execCommand('insertText',false,ch);}catch(x){}if(!ok){var t=this,b=t.selectionStart,s2=t.selectionEnd;t.setRangeText(ch,b,s2,'end');t.dispatchEvent(new Event('input',{bubbles:true}));}});
+ var ok=false;try{ok=document.execCommand('insertText',false,ch);}catch(x){}if(!ok){var t=this,b=t.selectionStart,s2=t.selectionEnd;t.setRangeText(ch,b,s2,'end');t.dispatchEvent(new Event('input',{bubbles:true}));}}
+['sbGiris','giris','yGiris'].forEach(function(id){$(id).addEventListener('keydown',klCevir);});
 $('sbTakip').addEventListener('change',function(){d.sbTakip=this.checked;kaydet();});
 $('sbCanli').addEventListener('change',function(){d.sbCanli=this.checked;kaydet();sbGorunum();});
 $('sbKucult').addEventListener('click',function(){d.sbFont=Math.max(14,d.sbFont-2);kaydet();sbGorunum();});
@@ -922,7 +925,7 @@ function uGemiEkle(boss){var ser=[0,1,2,3,4].sort(function(){return Math.random(
  if(boss){g.kalan=3+Math.floor(u.dalga/5);g.v=(UW-UBAR)/34;g.y=UH/2;g.s=9;var uz=u.tum.filter(function(k){return k.length>=8&&k.length<=13;});g.liste=[];for(i=0;i<g.kalan;i++)g.liste.push(uz[Math.floor(Math.random()*uz.length)]);g.k=g.liste.shift();}
  else g.k=uKelime();u.gemi.push(g);}
 function uDalgaKur(){u.boss=u.dalga%5===0;u.sira=Math.min(26,5+u.dalga*2);if(u.boss)u.sira=Math.ceil(u.sira/2);u.bossGeldi=false;u.dogan=1.6;u.mesaj={t:(u.boss?'DEV GEMİ YAKLAŞIYOR — ':'')+'DALGA '+u.dalga,s:2.2};uHud();}
-function uHud(){$('uDalga').textContent=u.dalga;$('uPuan').textContent=u.puan;$('uKalkan').textContent=u.kalkan+' / 5';$('uRekor').textContent=d.rekorUzay||0;$('uDuzen').textContent=d.klavye+' klavye';$('uSes').textContent=d.sesTus?'Ses: açık':'Ses: kapalı';$('uDurak').textContent=u.durak?'Devam et':'Duraklat';}
+function uHud(){$('uDalga').textContent=u.dalga;$('uPuan').textContent=u.puan;$('uKalkan').textContent=u.kalkan+' / 5';$('uRekor').textContent=d.rekorUzay||0;oyKlYaz();$('uSes').textContent=d.sesTus?'Ses: açık':'Ses: kapalı';$('uDurak').textContent=u.durak?'Devam et':'Duraklat';}
 function uBasla(){uDur();if(!uArka)uArka=uArkaCiz();u={dalga:1,puan:0,kalkan:5,gemi:[],hedef:null,seri:0,sok:0,cps:2.2,parca:[],lazer:[],durak:false,bitti:false,son:performance.now(),sure:0,vurus:0,kelime:0,sars:0,kilitT:0,tum:tumKelime(),raf:0};
  $('uKart').hidden=false;uDalgaKur();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();$('uKart').scrollIntoView({block:'start'});u.raf=requestAnimationFrame(uKare);}
 function uDur(){if(u){if(u.raf)cancelAnimationFrame(u.raf);u.raf=0;if(!u.bitti&&u.sure>5){gunEkle(u.sure);}u.aktifDegil=true;}}
@@ -937,7 +940,7 @@ function uTus(e){if(!u||u.aktifDegil||$('oyun').hidden||$('uKart').hidden)return
  if(u.bitti){if(e.key==='Enter'){e.preventDefault();uBasla();}return;}if(u.durak)return;
  if(e.key==='Enter'){e.preventDefault();uSok();return;}
  if(e.key==='Backspace'){e.preventDefault();if(u.hedef){u.hedef.i=0;u.hedef=null;}return;}
- if(e.key===' '){e.preventDefault();return;}if(!e.key||e.key.length!==1)return;var ch=e.key.toLocaleLowerCase('tr');if(!/[a-zçğıöşü]/.test(ch))return;e.preventDefault();u.vurus++;
+ if(e.key===' '){e.preventDefault();return;}var ch=null,kk=d.sbKl;if((kk==='F'||kk==='Q')&&e.code){for(var kr=0;kr<3;kr++){var ki=KOD[kr].indexOf(e.code);if(ki>=0){ch=DUZEN[kk][kr].charAt(ki)||null;break;}}}if(!ch){if(!e.key||e.key.length!==1)return;ch=e.key.toLocaleLowerCase('tr');}if(!/[a-zçğıöşü]/.test(ch))return;e.preventDefault();u.vurus++;
  if(d.sesTus)try{tusSesi(0.3,0,false);}catch(x){}
  if(!u.hedef){var en=null;u.gemi.forEach(function(g){if(g.x<UW-10&&g.k.charAt(0)===ch&&(!en||g.x<en.x))en=g;});if(en){u.hedef=en;en.i=1;u.kilitT=performance.now();if(en.k.length===1)uVur(en);}else{u.seri=0;u.hata=0.25;}return;}
  var g=u.hedef;if(g.k.charAt(g.i)===ch){g.i++;if(g.i>=g.k.length)uVur(g);}else{u.seri=0;u.hata=0.25;}}

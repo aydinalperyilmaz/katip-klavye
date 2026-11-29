@@ -9,7 +9,7 @@
 <meta property="og:title" content="Zayıf Tuş ve Hatalı Kelime Çalışması | Kâtip Klavye">
 <meta property="og:description" content="En çok hata yaptığınız tuşları ve kelimeleri görün; yalnızca onlarla çalışın.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="app.css?v=ffcf288e">
+<link rel="stylesheet" href="app.css?v=bb11556c">
 </head>
 <body data-site="1" data-bolum="hata" >
 <script>(function(){var k=true;try{var t=JSON.parse(localStorage.getItem('katipKlavye_v1')||'{}');k=!(t.temaV&&t.tema==='acik');}catch(e){}if(k)document.body.classList.add('koyu');})();</script>
@@ -235,6 +235,7 @@
 
 <section id="oyun" hidden>
  <div class="kart"><h2>Oyunlar</h2>
+  <p style="margin:-4px 0 12px"><label style="display:inline-flex;gap:8px;align-items:center">Oyunlarda kullanılacak klavye <select class="oyKl" title="Bilgisayarınız hangi ayarda olursa olsun seçtiğiniz düzenle oynarsınız."><option value="os">Klavye: bilgisayarımın ayarı</option><option value="F">Klavye: F</option><option value="Q">Klavye: Q</option></select></label> <span class="soluk">F ya da Q seçerseniz bilgisayarın ayarını değiştirmeniz gerekmez.</span></p>
   <div class="izgara">
    <div class="secenek" style="cursor:default"><b>Kelime Yağmuru</b><span class="soluk">Kelimeler yukarıdan düşer. Yere değmeden yazın. Üç kelime kaçırırsanız oyun biter; her 10 kelimede hız artar.</span><p><button class="btn" id="yBasla">Oyunu başlat</button></p></div>
    <div class="secenek" style="cursor:default"><b>Uzay Savunması</b><span class="soluk">Sağdan gelen gemilerin kelimelerini yazarak kalkanınızı koruyun. İlk harfi yazınca gemi kilitlenir. Dalgalar sizin hızınıza göre kurulur; her 5 dalgada bir dev gemi gelir.</span><p><button class="btn" id="uBasla">Oyunu başlat</button></p></div>
@@ -243,8 +244,8 @@
   </div>
  </div>
  <div class="kart" id="uKart" hidden>
-  <div class="ust2"><span>Uzay Savunması · <b id="uDuzen"></b> · Bu tarayıcıdaki rekor <b id="uRekor">0</b> puan</span>
-   <span><button class="btn kucuk" id="uSes">Ses</button> <button class="btn kucuk" id="uDurak">Duraklat</button> <button class="btn kucuk" id="uYeni">Yeniden başlat</button> <button class="btn kucuk" id="uTam">Tam ekran</button></span></div>
+  <div class="ust2"><span>Uzay Savunması · Bu tarayıcıdaki rekor <b id="uRekor">0</b> puan<b id="uDuzen" hidden></b></span>
+   <span><select class="oyKl" title="Bilgisayarınız hangi ayarda olursa olsun seçtiğiniz düzenle oynarsınız."><option value="os">Klavye: bilgisayarımın ayarı</option><option value="F">Klavye: F</option><option value="Q">Klavye: Q</option></select> <button class="btn kucuk" id="uSes">Ses</button> <button class="btn kucuk" id="uDurak">Duraklat</button> <button class="btn kucuk" id="uYeni">Yeniden başlat</button> <button class="btn kucuk" id="uTam">Tam ekran</button></span></div>
   <div class="uHud"><div>Dalga<b id="uDalga">1</b></div><div>Puan<b id="uPuan">0</b></div><div>Kalkan<b id="uKalkan">5 / 5</b></div></div>
   <canvas id="uTuval" width="1200" height="480"></canvas>
   <div class="ust2" style="margin:10px 0 0"><span>Bir harf yazın: gemi kilitlenir · Geri tuşu kilidi bırakır · Enter: şok dalgası (dolunca) · Esc: duraklat</span></div>
@@ -394,6 +395,6 @@
 </main>
 <footer>Kâtip Klavye bağımsız bir çalışma aracıdır; herhangi bir resmî kurumla bağlantısı yoktur. Özgün metinler çalışma amacıyla yazılmış kurgusal örneklerdir.<span id="cikNot" hidden> “Çıkmış” etiketli metinler Adalet Bakanlığı Personel Genel Müdürlüğünün yayımladığı uygulamalı sınav metinleridir.</span><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p></footer>
 <script src="veri-metinler.js?v=672fb9ac"></script>
-<script src="app.js?v=145e7195"></script>
+<script src="app.js?v=fe6c9757"></script>
 </body>
 </html>
