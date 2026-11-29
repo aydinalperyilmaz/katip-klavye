@@ -176,6 +176,11 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
 .hfEl{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
 .hfEl div{display:flex;gap:5px;align-items:flex-end}.hfEl i{font-style:normal;font-size:11px;padding:6px 7px;border-radius:999px 999px 8px 8px;background:var(--kutu);color:var(--soluk);border:2px solid transparent}
 .hfEl i.on{color:#fff;border-color:#fff;box-shadow:0 0 0 3px var(--ana2);font-weight:700}
+.progBar{height:10px;border-radius:6px;background:var(--kutu);overflow:hidden;margin:10px 0}.progBar i{display:block;height:100%;background:var(--yesil);width:0}
+.progBugun{border:2px solid var(--ana2);border-radius:14px;padding:14px;margin:10px 0}.progBugun h3{margin:0 0 4px}.progBugun ul{list-style:none;padding:0;margin:10px 0}.progBugun li{padding:7px 0;border-top:1px solid var(--cizgi);display:flex;gap:8px;align-items:flex-start}.progBugun li:first-child{border-top:0}
+.progBugun li i{font-style:normal;flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--cizgi);display:inline-flex;align-items:center;justify-content:center;font-size:13px}.progBugun li.tm i{background:var(--yesil);border-color:var(--yesil);color:#fff}.progBugun li.tm span{color:var(--soluk)}.progBugun li small{display:block;color:var(--soluk)}
+.progListe{display:grid;gap:6px;margin-top:10px}.progListe h4{margin:12px 0 2px}.progListe div{display:flex;gap:8px;padding:8px 10px;border-radius:10px;background:var(--kutu)}.progListe div.tm{opacity:.75}.progListe div.sim{outline:2px solid var(--ana2)}.progListe div.kl{opacity:.5}.progListe b{flex:0 0 74px}#progTum summary{cursor:pointer;color:var(--ana2);font-weight:600;margin-top:6px}
+.klSec{display:flex;gap:6px;margin-top:4px}.klSec button{font:inherit;font-weight:700;padding:6px 14px;border-radius:8px;border:2px solid var(--cizgi);background:var(--kart);color:var(--yazi);cursor:pointer}.klSec button.on{background:var(--ana2);border-color:var(--ana2);color:#fff}
 .adimlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .adimlar button{background:var(--kutu);border:2px solid transparent;border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .adimlar button:hover{border-color:var(--ana2)}.adimlar button.sira{border-color:var(--ana2);background:var(--sari)}

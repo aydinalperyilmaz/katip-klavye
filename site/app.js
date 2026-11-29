@@ -49,7 +49,7 @@ var DERSLER={
  Q:[["Temel sıra — sol el","asdf"],["Temel sıra — sağ el","jklşi"],["Temel sıra — tamamı","asdfghjklşi"],["Üst sıra","qwertyuıopğü"],["Alt sıra","zxcvbnmöç"],["Tüm harfler","qwertyuıopğüasdfghjklşizxcvbnmöç"]]
 };
 var A='katipKlavye_v1';
-var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:true,sesSalon:false,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{}};
+var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:true,sesSalon:false,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{},prog:{}};
 function yukle(){try{var s=localStorage.getItem(A);if(s){var v=JSON.parse(s);for(var k in d){if(v[k]!==undefined)d[k]=v[k];}}}catch(e){}}
 function kaydet(){try{localStorage.setItem(A,JSON.stringify(d));}catch(e){}}
 function $(i){return document.getElementById(i);}
@@ -423,7 +423,7 @@ function bitir(){
  var g=Math.min(o.sure,Math.max(1,gecen())),dk=g/60,t=o.dogru+o.yanlis;
  var s={t:Date.now(),ad:o.ad,sinav:o.sinav,sure:Math.round(g),dogru:o.dogru,yanlis:o.yanlis,dks:Math.round(o.dogru/dk),vurus:o.vurus,acc:t?Math.round(o.dogru*100/t):0};
  if(o.rakip)s.yaris={k:o.kazandi,h:o.rakip};
- if(t>0){d.gecmis.push(s);gunEkle(s.sure);if(d.gecmis.length>200)d.gecmis=d.gecmis.slice(-200);
+ if(t>0){d.gecmis.push(s);gunEkle(s.sure);if(d.gecmis.length>200)d.gecmis=d.gecmis.slice(-200);if(o.ad==='Ders: Hukuk terimleri')progKaydet('d','hukuk');if(o.ad==='Ders: Rakam ve sayı')progKaydet('d','rakam');
   o.yanlisKelime.forEach(function(k){d.hatali[k]=(d.hatali[k]||0)+1;});
   for(var kk in o.tusHata)d.tus[kk]=(d.tus[kk]||0)+o.tusHata[kk];
   var an=Object.keys(d.hatali);if(an.length>300){an.sort(function(a,b){return d.hatali[a]-d.hatali[b];}).slice(0,an.length-300).forEach(function(k){delete d.hatali[k];});}
@@ -666,7 +666,7 @@ function sbBitir(sureDoldu){if(!sb||sb.bitti)return;sb.bitti=true;sbDur();$('sbG
  r.yk.forEach(function(x){yk.push(x[0]);if(x[1]){for(var k=0;k<x[0].length;k++){if(x[1].charAt(k)!==x[0].charAt(k)){var hh=x[0].charAt(k);tus[hh]=(tus[hh]||0)+1;}}}});
  o={tusHata:tus,yanlisKelime:yk};
  var s={t:Date.now(),ad:sb.ad,sinav:true,sure:Math.round(g),dogru:r.dogru,yanlis:r.yanlis,atlanan:r.atlanan,dks:Math.round(r.dogru/(g/60)),vurus:ham.length,acc:t?Math.round(r.dogru*100/t):0,imla:d.bicim==='resmi'?'İmlasız':'İmlalı',mod:sb.sinavMod?'Sınav modu':'Çalışma',tur:d.sinavTur};
- if(t>0){d.gecmis.push(s);gunEkle(s.sure);if(d.gecmis.length>200)d.gecmis=d.gecmis.slice(-200);yk.forEach(function(k){d.hatali[k]=(d.hatali[k]||0)+1;});for(var kk in tus)d.tus[kk]=(d.tus[kk]||0)+tus[kk];kaydet();}
+ if(t>0){d.gecmis.push(s);gunEkle(s.sure);if(d.gecmis.length>200)d.gecmis=d.gecmis.slice(-200);yk.forEach(function(k){d.hatali[k]=(d.hatali[k]||0)+1;});for(var kk in tus)d.tus[kk]=(d.tus[kk]||0)+tus[kk];kaydet();if(g>=d.sure*60-3&&r.dogru&&(r.yanlis/(r.dogru+r.yanlis))<=0.25)progKaydet('s',r.dogru);}
  sonucCiz(s);
  var hh='';for(var q=0;q<r.son;q++){var du=r.durum[q]||['a'];hh+=(du[0]==='d'?'<span class="d">'+esc(a[q])+'</span>':du[0]==='y'?'<span class="y">'+esc(a[q])+' <small>('+esc(du[1])+')</small></span>':du[0]==='e'?'<span>'+esc(a[q])+'</span>':'<span class="a">'+esc(a[q])+'</span>')+' ';}
  $('sIncMetin').innerHTML=hh;$('sInceleme').hidden=!hh;}
@@ -817,7 +817,7 @@ function yildizHtml(n){var h='';for(var i=0;i<3;i++)h+=i<n?'★':'<u>★</u>';re
 function adimCiz(){var st=ADIM[d.klavye],sira=-1,h='',top=0;st.forEach(function(x,i){var y=d.adim[d.klavye+i]||0;top+=y;if(sira<0&&!y)sira=i;
   h+='<button data-adim="'+i+'"'+(i===sira?' class="sira"':'')+'><small>Adım '+(i+1)+(i===sira?' · sıradaki':'')+'</small><b>'+esc(x[0])+'</b>'+yildizHtml(y)+'</button>';});
  $('adimlar').innerHTML=h;var g=gunDurum();
- $('gunSerit').innerHTML='<div>Bugünkü çalışma<b>'+g.dk+' / '+GUNHEDEF+' dk</b><div class="gunBar"><i style="width:'+Math.min(100,Math.round(g.sn/(GUNHEDEF*6)))+'%"></i></div></div><div>Üst üste gün<b>'+g.seri+'</b></div><div>Toplanan yıldız<b>'+top+' / '+st.length*3+'</b></div><div>Klavye düzeni<b>'+d.klavye+' klavye</b></div>';
+ $('gunSerit').innerHTML='<div>Bugünkü çalışma<b>'+g.dk+' / '+GUNHEDEF+' dk</b><div class="gunBar"><i style="width:'+Math.min(100,Math.round(g.sn/(GUNHEDEF*6)))+'%"></i></div></div><div>Üst üste gün<b>'+g.seri+'</b></div><div>Toplanan yıldız<b>'+top+' / '+st.length*3+'</b></div><div>Klavye düzeni<div class="klSec"><button data-kl="F"'+(d.klavye==='F'?' class="on"':'')+'>F klavye</button><button data-kl="Q"'+(d.klavye==='Q'?' class="on"':'')+'>Q klavye</button></div></div>';progCiz();
  var a=akD(),o=akOdak(),S=AKSIRA[d.klavye],hh='';S.split('').forEach(function(c,i){if(i>=a.n){hh+='<span class="kilit">'+c.toLocaleUpperCase('tr')+'</span>';return;}var gv=akGuven(c),hue=Math.round(gv*125);
   hh+='<span'+(c===o.h?' class="odak"':'')+' style="background:hsl('+hue+',62%,38%)">'+c.toLocaleUpperCase('tr')+'<small>%'+Math.round(gv*100)+'</small></span>';});
  $('akHarfler').innerHTML=hh;$('akHedef').value=String(d.akHedef||150);$('akAc').hidden=a.n>=S.length;
@@ -854,6 +854,7 @@ function hfBitir(){var sn=Math.max(1,(performance.now()-hf.t0)/1000),n=hf.m.leng
   if(enaz>=0.85&&a.n<S.length){yeni=S.charAt(a.n);a.n++;}kaydet();var o=akOdak();
   h='<div class="karar '+(yeni?'ok':'bilgi')+'"><b>'+(yeni?'Yeni harf açıldı: '+yeni.toLocaleUpperCase('tr'):'Tur bitti')+'</b><span>Doğruluk %'+acc+' · '+hiz+' vuruş/dakika. '+(yeni?'':'En zayıf tuşunuz '+(o.h||'').toLocaleUpperCase('tr')+' (%'+Math.round(o.g*100)+'); sıradaki turda bu tuş daha çok gelecek. Yeni harf, açık harflerin hepsi %85 olunca açılır.')+'</span></div>';
   h+='<div class="satir"><button class="btn" id="hfIleri">Sonraki tur (Enter)</button></div>';hf.sonra=function(){akBaslat();};}
+ if(A.adim==null)progKaydet('k');if(progMod){h+='<div class="satir"><button class="btn" id="hfProg">Programa devam et (Enter)</button><button class="btn gri" id="hfProgCik">Ders sayfasına dön</button></div>';if(A.adim==null||(d.adim[d.klavye+A.adim]||0)>=2)hf.sonra=progSonraki;}
  $('hfSonuc').innerHTML=h;$('hfSonuc').hidden=false;}
 function adimAc(n){var st=ADIM[d.klavye][n];hfBasla({ad:'Adım '+(n+1)+': '+st[0],adim:n,metin:function(){return adimMetin(n);},acik:function(){return st[1]==='#'?null:adimHarf(n);}});}
 function akBaslat(){hfBasla({ad:'Akıllı çalışma',adim:null,metin:akMetin,acik:function(){return AKSIRA[d.klavye].slice(0,akD().n);}});}
@@ -862,9 +863,45 @@ $('adimlar').addEventListener('click',function(e){var b=e.target.closest('[data-
 $('akBasla').addEventListener('click',akBaslat);
 $('akAc').addEventListener('click',function(){var a=akD();if(a.n<AKSIRA[d.klavye].length){a.n++;kaydet();adimCiz();}});
 $('akHedef').addEventListener('change',function(){d.akHedef=Number(this.value)||150;kaydet();adimCiz();});
-$('hfCik').addEventListener('click',function(){goster('ders');});
+$('hfCik').addEventListener('click',function(){progMod=false;goster('ders');});
 $('hfYeniden').addEventListener('click',function(){if(hf)hfBasla(hf.ayar);});
-$('hfSonuc').addEventListener('click',function(e){var id=e.target.id;if(id==='hfIleri'&&hf.sonra)hf.sonra();else if(id==='hfTekrar')hfBasla(hf.ayar);else if(id==='hfAkilli')akBaslat();});
+$('hfSonuc').addEventListener('click',function(e){var id=e.target.id;if(id==='hfIleri'&&hf.sonra)hf.sonra();else if(id==='hfTekrar')hfBasla(hf.ayar);else if(id==='hfAkilli')akBaslat();else if(id==='hfProg')progSonraki();else if(id==='hfProgCik'){progMod=false;goster('ders');}});
+
+/* ---- 30 derslik program ---- */
+var PROGHAFTA=['1. hafta: temel sıra','2. hafta: üst sıra','3. hafta: alt sıra ve bütün harfler','4. hafta: hız kazanma','5. hafta: sınav metinleri','6. hafta: sınav provası'];
+var PROG=[['İlk dört tuş',[['a',0],['a',1],['k',2]]],['Temel sıranın kalanı',[['a',2],['a',3],['k',2]]],['Sekiz ana tuş tekrarı',[['a',4],['k',3]]],['Temel sıranın ortası',[['a',5],['a',6],['k',2]]],['Temel sıra kelimeleri',[['a',7],['k',3]]],
+ ['Üst sıra 1',[['a',8],['a',9],['k',2]]],['Üst sıra 2',[['a',10],['a',11],['k',2]]],['Üst sıra 3',[['a',12],['a',13],['k',2]]],['Üst sıra pekiştirme',[['k',4]]],['İki sıra birlikte',[['k',5]]],
+ ['Alt sıra 1',[['a',14],['a',15],['k',2]]],['Alt sıra 2',[['a',16],['a',17],['k',2]]],['Bütün harfler',[['a',18],['k',3]]],['Sınavda en sık geçen kelimeler',[['a',19],['k',3]]],['İlk sınav denemesi',[['k',2],['s',20]]],
+ ['Hız: 30 kelime',[['k',3],['s',30]]],['Hız: 35 kelime',[['k',3],['s',35]]],['Hız: 40 kelime',[['k',3],['s',40]]],['Hız: 45 kelime',[['k',3],['s',45]]],['Hız: 50 kelime',[['k',3],['s',50]]],
+ ['Hukuk terimleri',[['d','hukuk'],['k',2],['s',55]]],['Hız: 60 kelime',[['k',3],['s',60]]],['Rakam ve sayılar',[['d','rakam'],['k',2],['s',65]]],['Hız: 70 kelime',[['k',3],['s',70]]],['Hız: 75 kelime',[['k',3],['s',75]]],
+ ['Prova: 80 kelime',[['k',2],['s',80]]],['Prova: 85 kelime',[['k',2],['s',85]]],['Prova: baraj',[['k',2],['s',90]]],['Baraj tekrarı',[['s',90],['s',90]]],['Bitirme sınavı',[['s',90]]]];
+var progMod=false,progAktif=null,progBitti=null;
+function progD(){var k=d.klavye,x=d.prog[k];if(!x||!x.g)x=d.prog[k]={g:{}};return x;}
+function progGorevTamam(di,gi){var g=PROG[di][1][gi],x=progD().g[di+'_'+gi]||0;if(g[0]==='a')return (d.adim[d.klavye+g[1]]||0)>=2;if(g[0]==='k')return x>=g[1];if(g[0]==='s')return x>=g[1];return x>=1;}
+function progDersTamam(di){for(var i=0;i<PROG[di][1].length;i++)if(!progGorevTamam(di,i))return false;return true;}
+function progSira(){for(var i=0;i<PROG.length;i++)if(!progDersTamam(i))return i;return PROG.length;}
+function progGorevAd(di,gi){var g=PROG[di][1][gi],x=progD().g[di+'_'+gi]||0;
+ if(g[0]==='a'){var st=ADIM[d.klavye][g[1]],y=d.adim[d.klavye+g[1]]||0;return ['Tuş adımı: '+st[0],'En az iki yıldız (%94 doğruluk)'+(y?' · şu an '+y+' yıldız':'')];}
+ if(g[0]==='k')return ['Akıllı çalışma: '+g[1]+' tur','Zayıf tuşlarınıza göre kelime gelir · '+Math.min(x,g[1])+' / '+g[1]+' tur'];
+ if(g[0]==='s')return [(di===PROG.length-1?'Bitirme sınavı: ':'Sınav denemesi: ')+d.sure+' dakikada en az '+g[1]+' doğru kelime','Sınav ekranında yazın'+(x?' · bu derste en iyi '+x+' kelime':'')];
+ return [g[1]==='hukuk'?'Hukuk terimleri dersi':'Rakam ve sayı dersi','1 dakikalık ders, bir kez tamamlayın'];}
+function progKaydet(tip,deger){var di=progSira();if(di>=PROG.length)return;var G=PROG[di][1],x=progD();for(var i=0;i<G.length;i++){if(progGorevTamam(di,i))continue;var g=G[i],k=di+'_'+i;
+  if(tip==='k'&&g[0]==='k'){x.g[k]=(x.g[k]||0)+1;break;}if(tip==='s'&&g[0]==='s'){x.g[k]=Math.max(x.g[k]||0,deger);break;}if(tip==='d'&&g[0]==='d'&&g[1]===deger){x.g[k]=1;break;}}
+ if(progSira()>=PROG.length&&!x.bitis)x.bitis=gunAd();kaydet();}
+function progSonraki(){var di=progSira();if(progAktif!=null&&di!==progAktif){progBitti=progAktif;progAktif=null;progMod=false;goster('ders');return;}if(di>=PROG.length){progMod=false;goster('ders');return;}progAktif=di;var G=PROG[di][1];for(var i=0;i<G.length;i++){if(progGorevTamam(di,i))continue;var g=G[i];progMod=true;
+  if(g[0]==='a'){adimAc(g[1]);return;}
+  if(g[0]==='k'){var a=akD(),ogr=0;for(var j=0;j<di;j++)PROG[j][1].forEach(function(q){if(q[0]==='a'){var c=ADIM[d.klavye][q[1]][1];if(c!=='*'&&c!=='#')ogr+=c.length;}});PROG[di][1].forEach(function(q){if(q[0]==='a'){var c=ADIM[d.klavye][q[1]][1];if(c!=='*'&&c!=='#')ogr+=c.length;}});if(di>=13)ogr=AKSIRA[d.klavye].length;a.n=Math.min(AKSIRA[d.klavye].length,Math.max(a.n,ogr));kaydet();akBaslat();return;}
+  if(g[0]==='s'){goster('sinav');sinavAc();return;}
+  if(g[0]==='d'){var b=document.querySelector('#dersler [data-ders="'+g[1]+'"]');if(!b){dersCiz();b=document.querySelector('#dersler [data-ders="'+g[1]+'"]');}if(b)b.click();return;}}
+ progMod=false;goster('ders');}
+function progCiz(){if(!$('progBugun'))return;var di=progSira(),n=PROG.length,x=progD(),h='';$('progCubuk').style.width=Math.round(di*100/n)+'%';
+ $('progBaslik').textContent='30 derslik program · '+d.klavye+' klavye · '+di+' / '+n+' ders';
+ if(di>=n){h='<h3>Program tamamlandı</h3><p>'+d.klavye+' klavyede bütün tuşları öğrendiniz ve '+d.sure+' dakikada baraj üstünde yazdınız'+(x.bitis?' ('+x.bitis.split('-').reverse().join('.')+')':'')+'. Sınava kadar formda kalmak için haftada birkaç sınav denemesi ve akıllı çalışma yapın.</p><p><button class="btn" id="progSinav">Sınav denemesi yap</button></p>';}
+ else{var G=PROG[di][1];if(progBitti!=null){h='<div class="karar ok" style="margin-bottom:12px"><b>Ders '+(progBitti+1)+' tamamlandı ✓</b><span>Bugünlük bu kadar yeter. Yarın sıradaki dersle devam edin; isterseniz hemen de başlayabilirsiniz.</span></div>';progBitti=null;}h+='<small class="soluk">'+PROGHAFTA[Math.floor(di/5)]+'</small><h3>Ders '+(di+1)+': '+esc(PROG[di][0])+'</h3><ul>';G.forEach(function(g,i){var a=progGorevAd(di,i),t=progGorevTamam(di,i);h+='<li'+(t?' class="tm"':'')+'><i>'+(t?'✓':i+1)+'</i><span>'+esc(a[0])+'<small>'+esc(a[1])+'</small></span></li>';});
+  h+='</ul><button class="btn" id="progBasla">'+(G.some(function(g,i){return progGorevTamam(di,i);})?'Derse devam et':'Derse başla')+'</button>';}
+ $('progBugun').innerHTML=h;var l='';PROG.forEach(function(p,i){if(i%5===0)l+='<h4>'+PROGHAFTA[i/5]+'</h4>';l+='<div class="'+(i<di?'tm':(i===di?'sim':'kl'))+'"><b>'+(i<di?'✓ ':'')+'Ders '+(i+1)+'</b><span>'+esc(p[0])+'</span></div>';});$('progListe').innerHTML=l;}
+$('progKart').addEventListener('click',function(e){var id=e.target.id;if(id==='progBasla'){progAktif=null;progSonraki();}else if(id==='progSinav'){goster('sinav');sinavAc();}});
+$('gunSerit').addEventListener('click',function(e){var b=e.target.closest('[data-kl]');if(!b)return;d.klavye=b.getAttribute('data-kl');kaydet();dersCiz();adimCiz();});
 
 /* ---- Uzay Savunması ---- */
 var u=null,uArka=null,UW=1200,UH=480,UBAR=250;
