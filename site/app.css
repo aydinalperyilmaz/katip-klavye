@@ -5,19 +5,34 @@ body.koyu{--bg:#10151c;--kart:#1a222d;--yazi:#e8edf3;--soluk:#9aa6b5;--cizgi:#2d
 body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--yazi)}
 header{background:var(--ana);color:#fff}
 .ust{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.logo{font-size:22px;font-weight:800;letter-spacing:.3px}
-.logo span{color:#ffd24a}
+.logo{font-size:21px;font-weight:800;letter-spacing:.2px}
 nav{display:flex;flex-direction:column;gap:2px}
-nav button{line-height:1.3;border:0;background:transparent;color:#fff;padding:9px 12px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
-nav button:hover,nav a:hover{background:rgba(255,255,255,.1)}
-nav a{line-height:1.3;color:#fff;padding:9px 12px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;display:block}
-nav a.on{background:#ffd24a;color:#12355b}
+nav button,nav a{display:flex;align-items:center;gap:11px;width:100%;line-height:1.25;border:0;background:transparent;color:#d6e2f2;padding:8px 11px;border-radius:10px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;text-decoration:none;position:relative;transition:background .15s,color .15s}
+nav .ni{flex:0 0 auto;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+nav .nl{flex:1 1 auto;min-width:0}
+nav .nr{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.12);color:#cfe0f5}
+nav .nr.yeni{background:#ffd24a;color:#12355b}
+nav button:hover,nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav button:focus-visible,nav a:focus-visible,#menuAc:focus-visible{outline:2px solid #ffd24a;outline-offset:2px}
+nav a.on,nav button.on{background:rgba(255,210,74,.15);color:#ffd24a;box-shadow:inset 0 0 0 1px rgba(255,210,74,.28)}
+nav a.on .ni,nav button.on .ni{opacity:1}
+nav a.on::before,nav button.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#ffd24a}
+nav a.on .nr,nav button.on .nr{background:rgba(255,210,74,.25);color:#ffd24a}
 footer a{color:inherit}
-nav button.on{background:#ffd24a;color:#12355b}
-nav .grup{font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.55;margin:14px 12px 4px}
-#menuAc{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:8px 14px;border-radius:8px;font-size:15px;font-weight:600}
-@media (min-width:960px){header{position:fixed;left:0;top:0;bottom:0;width:232px;overflow:auto}.ust{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:22px 12px}.logo{padding:0 12px 10px}#menuAc{display:none}}
-@media (max-width:959px){nav{display:none;width:100%}nav.acik{display:flex}}
+nav .grup{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7f97b6;margin:12px 11px 4px}
+nav .nAlt{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px}
+nav #temaDugme{justify-content:center;border:1px solid rgba(255,255,255,.16);color:#cfe0f5;font-size:13.5px;margin-top:6px}
+.logo{display:flex;align-items:center;gap:10px;line-height:1.1}
+.logo .lm{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ffd24a,#f5a623);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.logo .lm svg{width:21px;height:21px;fill:none;stroke:#12355b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:#8fa6c4;margin-top:3px}
+.logo span.ly{color:#ffd24a}
+header{background:linear-gradient(180deg,#123a66 0%,#0d2a4b 55%,#0a2038 100%)}body.koyu header{background:linear-gradient(180deg,#101c2c,#0b131e)}
+#menuAc{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;padding:9px 14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+#menuAc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (min-width:960px){header{position:fixed;left:0;top:0;bottom:0;width:248px;overflow:auto;border-right:1px solid rgba(255,255,255,.07);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}.ust{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:20px 12px 16px;min-height:100%;flex-wrap:nowrap}.logo{padding:0 8px 14px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1)}#menuAc{display:none}nav{flex:1 1 auto}nav .nAlt{margin-top:auto}}
+@media (max-width:959px){nav{display:none;width:100%}nav.acik{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding-top:4px}nav .grup,nav .nAlt{grid-column:1/-1}nav .grup{margin:10px 6px 2px}nav .nAlt{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:8px}nav #temaDugme{margin-top:0}nav button,nav a{padding:11px 9px;gap:8px;font-size:14px;background:rgba(255,255,255,.05)}nav .nr{display:none}nav a.on::before,nav button.on::before{display:none}.logo small{display:none}}
+@media (max-width:339px){nav.acik,nav .nAlt{grid-template-columns:1fr}}
 .kahraman{background:linear-gradient(135deg,var(--ana),#1d4f86);color:#fff;border-radius:16px;padding:26px;margin-bottom:16px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
 .kahraman h1{font-size:28px;margin:0 0 8px}
 .kahraman p{margin:0 0 16px;opacity:.9}
@@ -123,7 +138,7 @@ svg text{fill:var(--soluk);font-size:11px}
 input[type=date]{padding:10px;border:1px solid var(--cizgi);border-radius:8px;font-size:15px;background:var(--kart);color:var(--yazi)}
 footer{text-align:center;padding:20px;font-size:13px;color:var(--soluk)}
 @media (max-width:600px){#metin{font-size:18px}#giris{font-size:20px}.tus{width:28px;height:34px;font-size:13px}.klavye .sira{gap:3px}}
-@media (min-width:960px){main{margin:0 0 0 232px;max-width:1140px;padding:26px 30px}footer{margin-left:232px}.ust{max-width:none;margin:0}}
+@media (min-width:960px){main{margin:0 0 0 248px;max-width:1140px;padding:26px 30px}footer{margin-left:248px}.ust{max-width:none;margin:0}}
 .karar{border-radius:14px;padding:18px 20px;margin:6px 0 14px;color:#fff}
 .karar b{display:block;font-size:26px;letter-spacing:.02em}.karar span{opacity:.95}
 .karar.ok{background:#157a3c}.karar.no{background:#b3261e}.karar.bilgi{background:#5a6676}

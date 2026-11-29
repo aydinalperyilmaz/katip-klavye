@@ -12,19 +12,34 @@ body.koyu{--bg:#10151c;--kart:#1a222d;--yazi:#e8edf3;--soluk:#9aa6b5;--cizgi:#2d
 body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--yazi)}
 header{background:var(--ana);color:#fff}
 .ust{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.logo{font-size:22px;font-weight:800;letter-spacing:.3px}
-.logo span{color:#ffd24a}
+.logo{font-size:21px;font-weight:800;letter-spacing:.2px}
 nav{display:flex;flex-direction:column;gap:2px}
-nav button{line-height:1.3;border:0;background:transparent;color:#fff;padding:9px 12px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
-nav button:hover,nav a:hover{background:rgba(255,255,255,.1)}
-nav a{line-height:1.3;color:#fff;padding:9px 12px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;display:block}
-nav a.on{background:#ffd24a;color:#12355b}
+nav button,nav a{display:flex;align-items:center;gap:11px;width:100%;line-height:1.25;border:0;background:transparent;color:#d6e2f2;padding:8px 11px;border-radius:10px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;text-decoration:none;position:relative;transition:background .15s,color .15s}
+nav .ni{flex:0 0 auto;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+nav .nl{flex:1 1 auto;min-width:0}
+nav .nr{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.12);color:#cfe0f5}
+nav .nr.yeni{background:#ffd24a;color:#12355b}
+nav button:hover,nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav button:focus-visible,nav a:focus-visible,#menuAc:focus-visible{outline:2px solid #ffd24a;outline-offset:2px}
+nav a.on,nav button.on{background:rgba(255,210,74,.15);color:#ffd24a;box-shadow:inset 0 0 0 1px rgba(255,210,74,.28)}
+nav a.on .ni,nav button.on .ni{opacity:1}
+nav a.on::before,nav button.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#ffd24a}
+nav a.on .nr,nav button.on .nr{background:rgba(255,210,74,.25);color:#ffd24a}
 footer a{color:inherit}
-nav button.on{background:#ffd24a;color:#12355b}
-nav .grup{font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.55;margin:14px 12px 4px}
-#menuAc{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:8px 14px;border-radius:8px;font-size:15px;font-weight:600}
-@media (min-width:960px){header{position:fixed;left:0;top:0;bottom:0;width:232px;overflow:auto}.ust{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:22px 12px}.logo{padding:0 12px 10px}#menuAc{display:none}}
-@media (max-width:959px){nav{display:none;width:100%}nav.acik{display:flex}}
+nav .grup{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7f97b6;margin:12px 11px 4px}
+nav .nAlt{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px}
+nav #temaDugme{justify-content:center;border:1px solid rgba(255,255,255,.16);color:#cfe0f5;font-size:13.5px;margin-top:6px}
+.logo{display:flex;align-items:center;gap:10px;line-height:1.1}
+.logo .lm{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ffd24a,#f5a623);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.logo .lm svg{width:21px;height:21px;fill:none;stroke:#12355b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:#8fa6c4;margin-top:3px}
+.logo span.ly{color:#ffd24a}
+header{background:linear-gradient(180deg,#123a66 0%,#0d2a4b 55%,#0a2038 100%)}body.koyu header{background:linear-gradient(180deg,#101c2c,#0b131e)}
+#menuAc{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;padding:9px 14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+#menuAc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (min-width:960px){header{position:fixed;left:0;top:0;bottom:0;width:248px;overflow:auto;border-right:1px solid rgba(255,255,255,.07);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}.ust{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:20px 12px 16px;min-height:100%;flex-wrap:nowrap}.logo{padding:0 8px 14px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1)}#menuAc{display:none}nav{flex:1 1 auto}nav .nAlt{margin-top:auto}}
+@media (max-width:959px){nav{display:none;width:100%}nav.acik{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding-top:4px}nav .grup,nav .nAlt{grid-column:1/-1}nav .grup{margin:10px 6px 2px}nav .nAlt{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:8px}nav #temaDugme{margin-top:0}nav button,nav a{padding:11px 9px;gap:8px;font-size:14px;background:rgba(255,255,255,.05)}nav .nr{display:none}nav a.on::before,nav button.on::before{display:none}.logo small{display:none}}
+@media (max-width:339px){nav.acik,nav .nAlt{grid-template-columns:1fr}}
 .kahraman{background:linear-gradient(135deg,var(--ana),#1d4f86);color:#fff;border-radius:16px;padding:26px;margin-bottom:16px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
 .kahraman h1{font-size:28px;margin:0 0 8px}
 .kahraman p{margin:0 0 16px;opacity:.9}
@@ -130,7 +145,7 @@ svg text{fill:var(--soluk);font-size:11px}
 input[type=date]{padding:10px;border:1px solid var(--cizgi);border-radius:8px;font-size:15px;background:var(--kart);color:var(--yazi)}
 footer{text-align:center;padding:20px;font-size:13px;color:var(--soluk)}
 @media (max-width:600px){#metin{font-size:18px}#giris{font-size:20px}.tus{width:28px;height:34px;font-size:13px}.klavye .sira{gap:3px}}
-@media (min-width:960px){main{margin:0 0 0 232px;max-width:1140px;padding:26px 30px}footer{margin-left:232px}.ust{max-width:none;margin:0}}
+@media (min-width:960px){main{margin:0 0 0 248px;max-width:1140px;padding:26px 30px}footer{margin-left:248px}.ust{max-width:none;margin:0}}
 .karar{border-radius:14px;padding:18px 20px;margin:6px 0 14px;color:#fff}
 .karar b{display:block;font-size:26px;letter-spacing:.02em}.karar span{opacity:.95}
 .karar.ok{background:#157a3c}.karar.no{background:#b3261e}.karar.bilgi{background:#5a6676}
@@ -231,29 +246,30 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
 </head>
 <body>
 <header><div class="ust">
- <div class="logo" data-git="ana" style="cursor:pointer">Kâtip<span>Klavye</span></div>
- <button id="menuAc" aria-label="Menü">Menü</button>
- <nav>
-  <button data-s="ana" class="on">Ana Sayfa</button>
+ <div class="logo" data-git="ana" style="cursor:pointer"><i class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8"/></svg></i><b>Kâtip<span class="ly">Klavye</span><small>Kâtiplik sınavına hazırlık</small></b></div>
+ <button id="menuAc" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button>
+ <nav aria-label="Ana menü">
+  <button data-s="ana" class="on"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg><span class="nl">Ana Sayfa</span></button>
   <span class="grup">Sınav</span>
-  <button data-s="sinav">Sınav Simülasyonu</button>
-  <button data-s="hiz">Hız Testi</button>
+  <button data-s="sinav"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9v4l3 2"/></svg><span class="nl">Sınav Simülasyonu</span></button>
+  <button data-s="hiz"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/></svg><span class="nl">Hız Testi</span></button>
   <span class="grup">Çalışma</span>
-  <button data-s="ders">Klavye Dersleri</button>
-  <button data-s="kelime">Kelime Egzersizi</button>
-  <button data-s="hata">Zayıf Tuş ve Kelime</button>
-  <button data-s="okuma">Hızlı Okuma</button>
+  <button data-s="ders"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg><span class="nl">Klavye Dersleri</span></button>
+  <button data-s="kelime"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span class="nl">Kelime Egzersizi</span></button>
+  <button data-s="hata"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 12h.01"/></svg><span class="nl">Zayıf Tuş ve Kelime</span></button>
+  <button data-s="okuma"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg><span class="nl">Hızlı Okuma</span></button>
   <span class="grup">Oyun</span>
-  <button data-s="oyun">Oyunlar</button>
-  <span class="grup">Takip</span>
-  <button data-s="taban">Hangi adliye kaç kelime ve kaç KPSS ile kapattı?</button>
-  <button data-s="ist">İstatistik</button>
-  <button data-s="arac">Araçlar</button>
-  <button data-s="maas">Memur maaşın ne eder?</button>
-  <button data-s="sure">Adli süre hesapla</button>
-  <button data-s="dilekce">Dilekçe şablonları</button>
-  <button data-s="ayar">Ayarlar</button>
-  <button id="temaDugme" class="temaD" style="margin-top:10px;opacity:.9">Aydınlık mod</button>
+  <button data-s="oyun"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.6 1.5L15.5 14h-7l-.9 1.5A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5zM7 10.5v3M5.5 12h3M16 11h.01M18 13h.01"/></svg><span class="nl">Klavye Oyunları</span><i class="nr yeni">Yeni</i></button>
+  <span class="grup">Adliye ve puan</span>
+  <button data-s="taban" title="Hangi adliye kaç kelime ve kaç KPSS ile kapattı?"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10h18L12 3z"/></svg><span class="nl">Adliye Taban Puanları</span></button>
+  <button data-s="ist"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V11M12 20V5M18 20v-7"/></svg><span class="nl">İstatistiklerim</span></button>
+  <span class="grup">Araçlar</span>
+  <button data-s="dilekce"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span class="nl">Dilekçe Şablonları</span><i class="nr">156</i></button>
+  <button data-s="sure"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span class="nl">Adli Süre Hesaplama</span></button>
+  <button data-s="maas"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l11-3v3M17 13.5h.01"/></svg><span class="nl">Maaş Hesaplama</span></button>
+  <button data-s="arac"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="nl">Sınav Araçları</span></button>
+  <div class="nAlt"><button data-s="ayar"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"/></svg><span class="nl">Ayarlar</span></button>
+  <button id="temaDugme" class="temaD">Aydınlık mod</button></div>
  </nav>
 </div></header>
 <main>
@@ -1222,7 +1238,7 @@ $('kListe').addEventListener('click',function(e){var b=e.target.closest('[data-k
  d.sbIsaret=b.getAttribute('data-mod')!=='d';kaydet();sbMetinAc(Number(b.getAttribute('data-kt')));});
 $('anaF').addEventListener('click',function(){d.klavye='F';kaydet();goster('ders');});
 $('anaQ').addEventListener('click',function(){d.klavye='Q';kaydet();goster('ders');});
-$('menuAc').addEventListener('click',function(){document.querySelector('nav').classList.toggle('acik');});
+$('menuAc').addEventListener('click',function(){document.querySelector('nav').classList.toggle('acik');});document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('[data-s]'))this.classList.remove('acik');});
 var sb=null,sonSb=null;
 function sbDur(){salonDur();if(sb&&sb.t){clearInterval(sb.t);sb.t=null;}if(sb&&sb.geriT){clearInterval(sb.geriT);sb.geriT=null;}$('sbGeri').hidden=true;}
 function sinavModKapat(){document.body.classList.remove('sinavmod');try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}

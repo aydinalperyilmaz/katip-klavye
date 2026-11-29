@@ -20,9 +20,9 @@ footer0=re.search(r'<footer>(.*?)</footer>',extra,re.S).group(1)
 DOSYA={'ana':'index.html','sinav':'sinav-simulasyonu.html','hiz':'klavye-hiz-testi.html','ders':'klavye-dersleri.html','kelime':'kelime-egzersizi.html','hata':'zayif-tus-ve-kelime.html','okuma':'hizli-okuma.html','oyun':'klavye-oyunlari.html','taban':'adliye-taban-puanlari.html','ist':'istatistik.html','arac':'araclar.html','ayar':'ayarlar.html','maas':'memur-maasi-ne-eder.html','sure':'adli-sure-hesaplama.html','dilekce':'dilekce-sablonlari.html'}
 def nav_yap(aktif):
     def f(mm):
-        s=mm.group(1); return '<a data-s="%s" href="%s"%s>%s</a>'%(s,DOSYA[s],' class="on"' if s==aktif else '',mm.group(2))
-    x=re.sub(r'<button data-s="(\w+)"(?: class="on")?>(.*?)</button>',f,header)
-    return x.replace('<div class="logo" data-git="ana" style="cursor:pointer">','<a class="logo" href="index.html" style="text-decoration:none;color:#fff">').replace('</span></div>\n <button id="menuAc"','</span></a>\n <button id="menuAc"')
+        s=mm.group(1); return '<a data-s="%s" href="%s"%s%s%s>%s</a>'%(s,DOSYA[s],mm.group(2) or '',' class="on"' if s==aktif else '',' aria-current="page"' if s==aktif else '',mm.group(3))
+    x=re.sub(r'<button data-s="(\w+)"(?: class="on")?( title="[^"]*")?>(.*?)</button>',f,header)
+    return x.replace('<div class="logo" data-git="ana" style="cursor:pointer">','<a class="logo" href="index.html" style="text-decoration:none;color:#fff">').replace('</small></b></div>\n <button id="menuAc"','</small></b></a>\n <button id="menuAc"')
 YASAL='<p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
 u=json.loads(re.search(r'var u=(\[.*?\]);var o=\[\]',veri_js,re.S).group(1))
 def sade(t): 

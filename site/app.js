@@ -595,7 +595,7 @@ $('kListe').addEventListener('click',function(e){var b=e.target.closest('[data-k
  d.sbIsaret=b.getAttribute('data-mod')!=='d';kaydet();sbMetinAc(Number(b.getAttribute('data-kt')));});
 $('anaF').addEventListener('click',function(){d.klavye='F';kaydet();goster('ders');});
 $('anaQ').addEventListener('click',function(){d.klavye='Q';kaydet();goster('ders');});
-$('menuAc').addEventListener('click',function(){document.querySelector('nav').classList.toggle('acik');});
+$('menuAc').addEventListener('click',function(){document.querySelector('nav').classList.toggle('acik');});document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('[data-s]'))this.classList.remove('acik');});
 var sb=null,sonSb=null;
 function sbDur(){salonDur();if(sb&&sb.t){clearInterval(sb.t);sb.t=null;}if(sb&&sb.geriT){clearInterval(sb.geriT);sb.geriT=null;}$('sbGeri').hidden=true;}
 function sinavModKapat(){document.body.classList.remove('sinavmod');try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}
