@@ -63,7 +63,7 @@ ekle('istatistik.html','ist','İstatistik | Kâtip Klavye','Deneme geçmişiniz 
 ekle('ayarlar.html','ayar','Ayarlar | Kâtip Klavye','Klavye düzeni, süre, baraj ve görünüm ayarları.','Ayarlar','',idx=False)
 BUGUN=datetime.date.today().isoformat()
 def kafa(title,desc,dosya,idx=True):
-    can='<link rel="canonical" href="%s/%s">\n'%(SITE_URL,'' if dosya=='index.html' else dosya) if SITE_URL else ''
+    can='<link rel="canonical" href="%s/%s">\n'%(SITE_URL,'' if dosya=='index.html' else dosya[:-5] if dosya.endswith('.html') else dosya) if SITE_URL else ''
     return '<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s</title>\n<meta name="description" content="%s">\n%s%s<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:type" content="website">\n<link rel="stylesheet" href="app.css">\n</head>\n'%(html.escape(title),html.escape(desc,True),can,'' if idx else '<meta name="robots" content="noindex">\n',html.escape(title,True),html.escape(desc,True))
 shutil.rmtree(CIKTI,ignore_errors=True); os.makedirs(CIKTI)
 open(CIKTI+'/app.css','w',encoding='utf-8').write(css+'\n#seoMetin h1{font-size:22px}\n.yazi{max-width:820px}.yazi h1{font-size:26px}.yazi h2{font-size:19px;margin-top:22px}\n')
@@ -182,7 +182,7 @@ ADL_URL.append(DOSYA['maas'])
 open(CIKTI+'/robots.txt','w').write('User-agent: *\nAllow: /\n'+('Sitemap: %s/sitemap.xml\n'%SITE_URL if SITE_URL else ''))
 if SITE_URL:
     urls=[d for d,_,_,_,_,_,_,i in S if i]+['hakkinda-ve-iletisim.html','gizlilik-ve-cerez.html','kullanim-sartlari.html']+ADL_URL
-    open(CIKTI+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n'%(SITE_URL,'' if d=='index.html' else d,BUGUN) for d in urls)+'</urlset>\n')
+    open(CIKTI+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n'%(SITE_URL,'' if d=='index.html' else d[:-5] if d.endswith('.html') else d,BUGUN) for d in urls)+'</urlset>\n')
 print(len(os.listdir(CIKTI)),'dosya'); 
 for f in sorted(os.listdir(CIKTI)): print('  %7d %s'%(os.path.getsize(os.path.join(CIKTI,f)),f))
 
