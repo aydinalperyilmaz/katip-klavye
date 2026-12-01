@@ -23,10 +23,10 @@ def nav_yap(aktif):
         s=mm.group(1); return '<a data-s="%s" href="%s"%s%s%s>%s</a>'%(s,DOSYA[s],mm.group(2) or '',' class="on"' if s==aktif else '',' aria-current="page"' if s==aktif else '',mm.group(3))
     x=re.sub(r'<button data-s="(\w+)"(?: class="on")?( title="[^"]*")?>(.*?)</button>',f,header)
     def ik(p): return '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>'%p
-    ek=''.join('<a href="%s"%s>%s<span class="nl">%s</span>%s</a>'%(h,' class="on" aria-current="page"' if aktif==h else '',ik(p),t,r) for h,p,t,r in [('adliyeler.html','M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z','İllere Göre Tabanlar',''),('zabit-katipligi-alimi-sartlar-ve-surec.html','M9 11l2 2 4-4M5 4h14v16H5z','Alım Şartları','<span class="nr">Yeni</span>'),('zabit-katipligi-sozlu-sinav-sorulari.html','M4 5h16v11H9l-5 4z','Sözlü Sorular','<span class="nr">Yeni</span>')])
+    ek=''.join('<a href="%s"%s>%s<span class="nl">%s</span>%s</a>'%(h,' class="on" aria-current="page"' if aktif==h else '',ik(p),t,r) for h,p,t,r in [('adliyeler.html','M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z','İllere Göre Tabanlar',''),('zabit-katipligi-alimi-sartlar-ve-surec.html','M9 11l2 2 4-4M5 4h14v16H5z','Alım Şartları',''),('klavye-sinavi-degerlendirme-kriterleri.html','M5 4h14v16H5zM9 9h6M9 13h6M9 17h3','Hata Nasıl Sayılır?','<span class="nr">Yeni</span>'),('zabit-katipligi-sozlu-sinav-sorulari.html','M4 5h16v11H9l-5 4z','Sözlü Sorular','<span class="nr">Yeni</span>')])
     x=re.sub(r'(<a data-s="taban".*?</a>)',lambda m:m.group(1)+ek,x,count=1,flags=re.S)
     return x.replace('<div class="logo" data-git="ana" style="cursor:pointer">','<a class="logo" href="index.html" style="text-decoration:none;color:#fff">').replace('</small></b></div>\n <button id="menuAc"','</small></b></a>\n <button id="menuAc"')
-YASAL='<p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
+YASAL='<p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="klavye-sinavi-degerlendirme-kriterleri.html">Hatalar nasıl sayılır?</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
 u=json.loads(re.search(r'var u=(\[.*?\]);var o=\[\]',veri_js,re.S).group(1))
 def sade(t): 
     t=t.lower().replace('i̇','i'); return re.sub(r'[^a-zçğıöşüâîû\s]','',t)
@@ -49,7 +49,7 @@ for tur,dosya,ad,ek in (('zabit','zabit-katipligi-klavye-sinavi.html','Zabıt K�
                         ('icra','icra-katipligi-klavye-sinavi.html','İcra Kâtipliği','İcra kâtipliği alımlarında da uygulama sınavı yapılır; adayın üç dakikada yanlışsız ve tekrarsız en az doksan kelime yazması gerekir.'),
                         ('cte','cezaevi-katibi-klavye-sinavi.html','Cezaevi Kâtipliği','Ceza infaz kurumu kâtibi (büro personeli) alımlarında uygulamalı sınav, Bakanlığın Onparmak Klavye Programı ile 180 saniye üzerinden yapılır.')):
     ekle(dosya,'sinav',ad+' Klavye Sınavı Çalışma ve Deneme | Kâtip Klavye',ad+' uygulamalı klavye sınavına hazırlık: 3 dakikalık deneme sınavı, sınav modu, hata analizi ve çıkmış metinler.',ad+' klavye sınavına hazırlık',
-     '<p>'+ek+' Değerlendirmede kelime bazlı sonuç esas alınır: '+K+'. Bu ölçütler Bakanlığın yayımladığı değerlendirme kriterlerinden alınmıştır; başvurduğunuz ilanı ayrıca okuyun.</p><p>Bu sayfada sınav türü “'+ad+'” olarak seçili açılır. Deneme bitince sonucunuz aynı ölçütlerle değerlendirilir ve hatalarınız metin üzerinde gösterilir.</p>','data-tur="%s"'%tur)
+     '<p>'+ek+' Değerlendirmede kelime bazlı sonuç esas alınır: '+K+'. Bu ölçütler Bakanlığın yayımladığı <a href="klavye-sinavi-degerlendirme-kriterleri.html">değerlendirme kriterlerinden</a> alınmıştır; başvurduğunuz ilanı ayrıca okuyun.</p><p>Bu sayfada sınav türü “'+ad+'” olarak seçili açılır. Deneme bitince sonucunuz aynı ölçütlerle değerlendirilir ve hatalarınız metin üzerinde gösterilir.</p>','data-tur="%s"'%tur)
 for yil in (2026,2025,2023,2022,2021):
     n,li=set_listesi(yil)
     ekle('zabit-katipligi-%d-sinav-metinleri.html'%yil,'sinav','%d Zabıt Kâtipliği Çıkmış Klavye Sınavı Metinleri (%d Metin) | Kâtip Klavye'%(yil,n),'%d zabıt kâtipliği uygulamalı sınavında yayımlanan %d metinle 3 dakikalık klavye denemesi yapın; sonucunuzu sınav ölçütleriyle görün.'%(yil,n),'%d zabıt kâtipliği çıkmış sınav metinleri'%yil,
@@ -247,6 +247,39 @@ _sz=''.join('<h2>%s</h2>%s'%(b,''.join('<details style="margin:8px 0;padding:10p
 yasal('zabit-katipligi-sozlu-sinav-sorulari.html','Zabıt Kâtipliği Sözlü Sınav Soruları ve Cevapları | Kâtip Klavye','Zabıt kâtipliği sözlü sınavına hazırlık: yargı teşkilatı, kalem terimleri, anayasa ve genel kültür soruları, kısa cevaplarıyla.',
  '<h1>Zabıt kâtipliği sözlü sınav soruları</h1><p>Sözlü sınavda sık sorulan konulardan %d soru. Soruya tıklayınca cevabı açılır; önce kendiniz cevaplayıp sonra kontrol edin.</p><p class="soluk">Bu sorular çalışma amaçlıdır; sınavda sorulacak soruların listesi değildir. Mevzuat değişebilir, güncel hâlini kontrol edin.</p>%s<p><a class="btn" href="sinav-simulasyonu.html">Klavye sınavına çalış</a> <a class="btn gri" href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a></p>'%(sum(len(L) for _,L in SOZLU),_sz))
 ADL_URL.append('zabit-katipligi-sozlu-sinav-sorulari.html')
+
+# ---- resmî değerlendirme kriterleri sayfası (kaynak: PGM ve CTE'nin yayımladığı kriter belgeleri)
+_KR=[('Fazla vuruş','Bir harfi birden fazla yazmak','1 kelime hatası','mahkeme → mahkkeme'),
+ ('Eksik vuruş','Bir harfi eksik yazmak','1 kelime hatası','mahkeme → mahkme'),
+ ('Harf yer değiştirme','İki harfin yerini karıştırmak','1 kelime hatası','karar → karra'),
+ ('Karakter hatası','Harf yerine noktalama işareti ya da rakam yazmak','1 kelime hatası','dava → dav4'),
+ ('Kelime bölme','Kelimeyi araya boşluk koyarak parçalamak','Kelime doğru yazılmışsa 1 hata; yanlış yazılmışsa her parça ayrı 1 hata','verilmiştir → veril miştir (1 hata) · verl miştir (2 hata)'),
+ ('Kelime birleştirme','İki kelimeyi arada boşluk bırakmadan yazmak','1 kelime hatası','karar verildi → kararverildi'),
+ ('Fazla boşluk','Art arda birden fazla boşluk bırakmak','1 kelime hatası; kaç boşluk olursa olsun tek hata sayılır ve net kelime sayısından düşülür','karar␣␣verildi'),
+ ('Karışık hata','Yukarıdakilerin dışında kalan hatalar; metne noktalama, rakam ya da metinde olmayan harf eklemek','1 kelime hatası','karar → karar.')]
+_krT='<div style="overflow-x:auto"><table><thead><tr><th>Hata türü</th><th>Ne demek?</th><th>Nasıl sayılır?</th><th>Örnek</th></tr></thead><tbody>'+''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>'%tuple(html.escape(x) for x in r) for r in _KR)+'</tbody></table></div>'
+_KRSSS=[('Atladığım kelime hata sayılır mı?','Hayır. Yazmadan geçtiğiniz kelime, kelime hatası sayılmaz. Ancak ayrı ayrı ya da peş peşe toplam 22 ve üzeri kelime atlarsanız, kaç kelime yazdığınıza bakılmadan sınav başarısız sayılır.'),
+ ('Süre bittiğinde yarım kalan kelime hata mı?','Hayır. Süre dolduğunda yarım kalan son kelime “eksik son kelime” olarak işaretlenir ve hata sayılmaz.'),
+ ('Yüzde 25 kuralı nedir?','Yanlış yazdığınız kelime sayısının toplam yazdığınız kelime sayısına oranı yüzde 25’i geçerse, yazdığınız metin anlam bütünlüğü şartını taşımıyor kabul edilir.'),
+ ('Büyük harf ve noktalama kullanmalı mıyım?','Hayır. Ekrana gelen metin tamamen küçük harflidir; noktalama işareti ve paragraf içermez. Metne sadık kalmanız, noktalama, rakam ya da metinde olmayan bir ifade eklememeniz gerekir. Eklerseniz hata sayılır.'),
+ ('Vuruş sayısı mı, kelime sayısı mı esas alınır?','Kelime bazlı sonuç esas alınır. Vuruş bazlı sonuç yalnızca bilgi amaçlı gösterilir.'),
+ ('Metni komisyon mu seçiyor?','Hayır. Metinler programa önceden kaydedilmiştir ve sınav anında sistem tarafından otomatik seçilir. Komisyon metin seçemez, ekleyemez, değiştiremez; adaya basılı metin verilmez.'),
+ ('Sınav sırasında program kapanırsa ne olur?','Elektrik ya da internet kesintisi gibi bir nedenle program kapanırsa sonuç kaydedilmez ve aday sonraki gruplardan birinde yeniden sınava alınabilir. Programı aday kendisi kapatırsa tutanak tutulur, sınav geçersiz sayılır ve aday yeniden sınava alınmaz.')]
+_krS=''.join('<h3>%s</h3><p>%s</p>'%(html.escape(q),html.escape(a)) for q,a in _KRSSS)
+yasal('klavye-sinavi-degerlendirme-kriterleri.html','Klavye Sınavında Hatalar Nasıl Sayılır? Resmî Değerlendirme Kriterleri | Kâtip Klavye','Zabıt kâtipliği klavye sınavında hangi hata kaç kelime hatası sayılır? Fazla vuruş, kelime bölme, atlanan kelime, yüzde 25 kuralı: Bakanlığın yayımladığı kriterlerin sade anlatımı.',
+ '<h1>Klavye sınavında hatalar nasıl sayılır?</h1>'
+ '<p>Zabıt kâtipliği uygulamalı sınavı, Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğünün geliştirdiği Onparmak Klavye Programı ile yapılır ve <b>3 dakika (180 saniye)</b> sürer. Sonucunuz program tarafından otomatik hesaplanır. Aşağıdaki kurallar, Personel Genel Müdürlüğünün yayımladığı “Zabıt Kâtibi Uygulamalı Sınav Değerlendirme Kriterleri” belgesinin sade anlatımıdır.</p>'
+ '<p><a class="btn" href="sinav-simulasyonu.html">Aynı kurallarla deneme yap (3 dakika)</a></p>'
+ '<h2>Hangi hata kaç hata sayılır?</h2>'+_krT+
+ '<p class="soluk">Örnekler kuralı göstermek için bu site tarafından yazılmıştır; belgede yer almaz.</p>'
+ '<h2>Hata sayılmayanlar</h2><ul><li><b>Atlanan kelime:</b> yazılmayan kelime hata sayılmaz. Ancak toplam <b>22 ve üzeri</b> kelime atlanırsa sınav başarısız sayılır.</li><li><b>Eksik son kelime:</b> süre bittiğinde yarım kalan son kelime hata sayılmaz.</li></ul>'
+ '<h2>Yüzde 25 kuralı</h2><p>Yanlış yazılan kelime sayısının toplam yazılan kelime sayısına oranı yüzde 25’ten fazlaysa metin anlam bütünlüğü şartını taşımıyor kabul edilir. Örneğin toplam 120 kelime yazdıysanız en çok 30 yanlış kelimeniz olabilir.</p>'
+ '<h2>Baraj bu belgede yazmaz</h2><p>En az kaç doğru kelime yazmanız gerektiği değerlendirme kriterleri belgesinde yer almaz; o kural yönetmelikte ve alım ilanında bulunur. Yönetmeliğe göre zabıt kâtibi adayları üç dakikada en az doksan kelime yazmak zorundadır. Kontenjan az, başvuru çok olduğunda bir adliyeye yerleşmek için gereken kelime sayısı barajın üstüne çıkar: <a href="adliye-taban-puanlari.html">adliyelerin geçmiş taban kelime sayıları</a>.</p>'
+ '<h2>Sık sorulanlar</h2>'+_krS+
+ '<h2>İcra kâtipliği ve cezaevi kâtipliği</h2><p>Ceza İnfaz Kurumu Kâtibi (büro personeli) uygulamalı sınavı için Ceza ve Tevkifevleri Genel Müdürlüğünün yayımladığı kriter belgesi de aynı kuralları içerir: aynı program, 3 dakika, aynı hata türleri, 22 kelime ve yüzde 25 sınırları. İcra kâtipliği için başvurduğunuz ilanın ekindeki kriterleri okuyun.</p>'
+ '<h2>Kaynak</h2><p><a href="https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/5092025151355De%C4%9Ferlendirme%20Kriterleri.pdf" rel="noopener" target="_blank">Zabıt Kâtibi Uygulamalı Sınav Değerlendirme Kriterleri (pgm.adalet.gov.tr, PDF)</a><br><a href="https://cte.adalet.gov.tr/Resimler/SayfaDokuman/20260710102034958Ek%20-%201%20B%C3%BCro%20Personeli%20(Ceza%20%C4%B0nfaz%20Kurumu%20K%C3%A2tibi)%20Uygulamal%C4%B1%20S%C4%B1nav%20De%C4%9Ferlendirme%20Kriterleri.pdf" rel="noopener" target="_blank">Büro Personeli (Ceza İnfaz Kurumu Kâtibi) Uygulamalı Sınav Değerlendirme Kriterleri (cte.adalet.gov.tr, PDF)</a></p>'
+ '<p class="soluk">Bu sayfa bilgi amaçlıdır. Kurallar değişebilir; başvurduğunuz alımın ilanını ve ekindeki güncel kriterleri esas alın.</p>')
+ADL_URL.append('klavye-sinavi-degerlendirme-kriterleri.html')
 _p=os.path.join(CIKTI,'adliyeler.html');_t=open(_p,encoding='utf-8').read().replace('<ul style="columns:2','<p><b>İllere göre:</b> '+_ilL+'</p><p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a></p><ul style="columns:2',1);open(_p,'w',encoding='utf-8').write(_t)
 
 # ---- memur maaşı sayfası (maas.katipklavyesi.com gömülü)
@@ -325,6 +358,15 @@ for _f in glob.glob(os.path.join(CIKTI,'*.html')):
         _h=[m.start() for m in re.finditer(r'<h2',_t)]
         if len(_h)>=3: _k=_h[2] if len(_h)<8 else _h[len(_h)//2]; _t=_t[:_k]+rk('ic')+_t[_k:]
     _i=_t.rindex('</body>'); _t=_t[:_i]+rk('yan')+alt_bar(_d)+RK_JS+'\n'+_t[_i:]
+    _ld=[]
+    if _d=='index.html': _ld+=[{'@context':'https://schema.org','@type':'WebSite','name':'Kâtip Klavye','url':SITE_URL+'/','inLanguage':'tr'},{'@context':'https://schema.org','@type':'Organization','name':'Kâtip Klavye','url':SITE_URL+'/','sameAs':['https://www.instagram.com/katipklavyesi/']}]
+    _h1=re.search(r'<h1[^>]*>(.*?)</h1>',_t,re.S); _ad=re.sub(r'<[^>]+>','',_h1.group(1)).strip() if _h1 else ''
+    def _kirinti(*yol): return {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':SITE_URL+'/'+u} for i,(n,u) in enumerate(yol)]}
+    _u=_d[:-5]
+    if _d.endswith('-taban-puani.html') or _d.endswith('-taban-puanlari.html'): _ld.append(_kirinti(('Ana Sayfa',''),('Adliye ve il tabanları','adliyeler'),(_ad,_u)))
+    elif _d in ('zabit-katipligi-alimi-sartlar-ve-surec.html','zabit-katipligi-sozlu-sinav-sorulari.html','klavye-sinavi-degerlendirme-kriterleri.html','adliyeler.html'): _ld.append(_kirinti(('Ana Sayfa',''),(_ad,_u)))
+    if _d=='klavye-sinavi-degerlendirme-kriterleri.html': _ld.append({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in _KRSSS]})
+    if _ld and SITE_URL: _t=_t.replace('</head>',''.join('<script type="application/ld+json">%s</script>\n'%json.dumps(x,ensure_ascii=False).replace('</','<\\/') for x in _ld)+'</head>',1)
     if RK_KAFA: _t=_t.replace('</head>',RK_KAFA+'</head>',1)
     open(_f,'w',encoding='utf-8').write(_t)
 if REKLAM_ID: open(CIKTI+'/ads.txt','w').write('google.com, %s, DIRECT, f08c47fec0942fa0\n'%REKLAM_ID.replace('ca-',''))
