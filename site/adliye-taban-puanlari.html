@@ -47,7 +47,7 @@
  <div class="kahraman">
   <div><h1>Zabıt kâtipliği klavye sınavına hazırlanın</h1>
    <p>3 dakika · en az 90 doğru kelime · hata oranı en çok %25. Gerçek sınav kurallarıyla, özgün metinlerle çalışın. Kayıt gerekmez.</p>
-   <div class="satir" style="margin:0"><button class="btn sari" data-git="sinav">Sınav simülasyonunu başlat</button><button class="btn seffaf" data-git="ders">Klavye dersleri</button></div></div>
+   <div class="satir" style="margin:0"><button class="btn sari" data-git="sinav">Sınav simülasyonunu başlat</button><button class="btn seffaf" data-git="hiz">1 dakikalık hız testi</button><button class="btn seffaf" data-git="ders">Klavye dersleri</button></div></div>
   <div class="sonuc" id="ozet"></div>
  </div>
  <div class="iki">
@@ -81,6 +81,7 @@
    <h2 id="calisBaslik" style="margin:0"></h2>
    <div class="satir" style="margin:0"><button class="btn gri" id="sesDugme">Klavye sesi</button><button class="btn gri" id="yenile">Yeni metin</button><button class="btn gri" id="bitir">Bitir</button></div>
   </div>
+  <div class="satir" id="cHiz" hidden><label>Süre<select id="cHizSure"><option value="60">1 dakika</option><option value="120">2 dakika</option><option value="180">3 dakika</option><option value="300">5 dakika</option></select></label><label>Kelime türü<select id="cHizTur"><option value="sinavsik">Sınav metinlerinde en sık geçen kelimeler</option><option value="genel">Sık kullanılan kelimeler</option><option value="hukuk">Hukuk terimleri</option><option value="karma">Karışık</option></select></label></div>
   <div class="sayac">
    <div>Kalan süre<b id="cSure">3:00</b></div>
    <div>Doğru kelime<b id="cDogru">0</b></div>
@@ -410,7 +411,7 @@
 <div class="rk rk-alt" aria-hidden="true"><i>Reklam alanı · sayfa sonu 728×90</i></div></main>
 <footer>Kâtip Klavye bağımsız bir çalışma aracıdır; herhangi bir resmî kurumla bağlantısı yoktur. Özgün metinler çalışma amacıyla yazılmış kurgusal örneklerdir.<span id="cikNot" hidden> “Çıkmış” etiketli metinler Adalet Bakanlığı Personel Genel Müdürlüğünün yayımladığı uygulamalı sınav metinleridir.</span><p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p></footer>
 <script src="veri-metinler.js?v=672fb9ac"></script>
-<script src="app.js?v=f2274d97"></script>
+<script src="app.js?v=07285b08"></script>
 <div class="rk rk-yan" aria-hidden="true"><i>Reklam alanı · yan sütun 300×600</i></div><div class="altBar" role="navigation" aria-label="Hızlı menü"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Ana Sayfa</a><a href="sinav-simulasyonu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6"/></svg>Sınav</a><a href="klavye-hiz-testi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/></svg>Hız Testi</a><a href="adliye-taban-puanlari.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>Tabanlar</a><button type="button" onclick="window.scrollTo(0,0);var n=document.querySelector('nav');if(n&&!n.classList.contains('acik'))document.getElementById('menuAc').click();"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button></div><script>if(/[?&]reklam=1/.test(location.search))document.body.classList.add('rkOn');</script>
 </body>
 </html>

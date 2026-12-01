@@ -49,7 +49,7 @@ var DERSLER={
  Q:[["Temel sıra — sol el","asdf"],["Temel sıra — sağ el","jklşi"],["Temel sıra — tamamı","asdfghjklşi"],["Üst sıra","qwertyuıopğü"],["Alt sıra","zxcvbnmöç"],["Tüm harfler","qwertyuıopğüasdfghjklşizxcvbnmöç"]]
 };
 var A='katipKlavye_v1';
-var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:false,sesSalon:false,sesV:0,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{},prog:{},uz:{},uzKlv:true,ra:{}};
+var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:false,sesSalon:false,sesV:0,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{},prog:{},uz:{},uzKlv:true,ra:{},hizSure:60,hizTur:'sinavsik'};
 function yukle(){try{var s=localStorage.getItem(A);if(s){var v=JSON.parse(s);for(var k in d){if(v[k]!==undefined)d[k]=v[k];}}}catch(e){}}
 function kaydet(){try{localStorage.setItem(A,JSON.stringify(d));}catch(e){}}
 function $(i){return document.getElementById(i);}
@@ -59,16 +59,19 @@ function sureYaz(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+
 
 var o=null,zamanlayici=null,sonAyar=null;
 function sinavAc(){if(sb&&sonSb){sbBasla(sonSb.ad,sonSb.w,sonSb.idx);}else sbMetinAc(0);}
+function hizMi(){return !!(sonAyar&&sonAyar.hiz);}
+function hizAc(){var t=d.hizTur||'sinavsik',s=Number(d.hizSure)||60;$('cHizSure').value=String(s);$('cHizTur').value=t;basla({ad:'Hız Testi',hiz:true,sure:s,kelimeler:function(){return metinUret(t);}});}
 function goster(id){
  if(id==='sinav'){sinavAc();return;}
+ if(id==='hiz'){hizAc();return;}
  [].forEach.call(document.querySelectorAll('main>section'),function(s){s.hidden=s.id!==id;});
- [].forEach.call(document.querySelectorAll('nav [data-s]'),function(b){var ds=b.getAttribute('data-s');b.classList.toggle('on',ds===id||(ds==='ders'&&id==='harf')||(ds==='sinav'&&(id==='serbest'||id==='sinavayar')));});
+ [].forEach.call(document.querySelectorAll('nav [data-s]'),function(b){var ds=b.getAttribute('data-s');b.classList.toggle('on',ds===id||(ds==='hiz'&&id==='calis'&&hizMi())||(ds==='ders'&&id==='harf')||(ds==='sinav'&&(id==='serbest'||id==='sinavayar')));});
  if(id!=='calis')durdur(); if(id!=='harf')hfDur(); if(id!=='serbest'){sbDur();document.body.classList.remove('sinavmod');} document.querySelector('nav').classList.remove('acik'); if(id!=='oyun'){yDur();uDur();rDur();} if(id!=='okuma')akDur(); if(id==='arac')aracCiz(); if(id==='taban')tabanCiz(true);
  if(id==='maas')maasCiz();
  if(id==='sure')sureKur();
  if(id==='dilekce')dilekceKur();
  if(id==='ana')anaCiz(); if(id==='oyun')oyKlYaz(); if(id==='sinavayar')sinavCiz(); if(id==='ders'){dersCiz();adimCiz();} if(id==='hata')hataCiz(); if(id==='ist')istCiz(); if(id==='ayar')ayarCiz();
- var sm=$('seoMetin');if(sm){var sbol=document.body.getAttribute('data-bolum');sm.hidden=id!==(sbol==='sinav'?'serbest':sbol);}
+ var sm=$('seoMetin');if(sm){var sbol=document.body.getAttribute('data-bolum');sm.hidden=id!==(sbol==='sinav'?'serbest':sbol)&&!(sbol==='hiz'&&id==='calis'&&hizMi());}
  window.scrollTo(0,0);
 }
 /* ---- Dilekçe şablonları ---- */
@@ -383,7 +386,7 @@ function dersUret(harfler){var w=[];for(var i=0;i<600;i++){var n=2+Math.floor(Ma
 function basla(ayar){
  sonSb=null;sonAyar=ayar;durdur();
  o={kelimeler:ayar.kelimeler(),i:0,dogru:0,yanlis:0,vurus:0,dogruVurus:0,sure:ayar.sure,basla:0,bitti:false,tusHata:{},yanlisKelime:[],ad:ayar.ad,sinav:!!ayar.sinav,rakip:ayar.rakip||0,kazandi:null};
- $('yaris').hidden=!o.rakip;
+ $('yaris').hidden=!o.rakip;$('cHiz').hidden=!ayar.hiz;
  $('calisBaslik').textContent=ayar.ad;
  $('metin').innerHTML=o.kelimeler.map(function(k,i){return '<span id="k'+i+'">'+esc(k)+'</span>';}).join(' ');
  $('metin').scrollTop=0;
@@ -788,7 +791,8 @@ $('sTur').addEventListener('change',function(){d.metinTur=this.value;kaydet();si
 $('sBicim').addEventListener('change',function(){d.bicim=this.value;kaydet();});
 $('sYazma').addEventListener('change',function(){d.yazma=this.value;kaydet();});
 $('sinavBasla').addEventListener('click',function(){if(d.yazma==='serbest'){sbBasla('Sınav Simülasyonu',metinUret('sinav'));return;}basla({ad:'Sınav Simülasyonu',sinav:true,sure:d.sure*60,kelimeler:function(){return metinUret('sinav');}});});
-$('hizBasla').addEventListener('click',function(){var t=$('hizTur').value,s=Number($('hizSure').value);basla({ad:'Hız Testi',sure:s,kelimeler:function(){return metinUret(t);}});});
+$('hizBasla').addEventListener('click',function(){d.hizTur=$('hizTur').value;d.hizSure=Number($('hizSure').value);kaydet();hizAc();});
+['cHizSure','cHizTur'].forEach(function(k){$(k).addEventListener('change',function(){d.hizTur=$('cHizTur').value;d.hizSure=Number($('cHizSure').value);kaydet();hizAc();});});
 $('yenile').addEventListener('click',function(){if(sonAyar)basla(sonAyar);});
 $('bitir').addEventListener('click',function(){if(o&&!o.bitti){if(o.dogru+o.yanlis===0){goster('ana');}else bitir();}});
 $('sTekrar').addEventListener('click',function(){if(sonSb){sbBasla(sonSb.ad,sonSb.w,sonSb.idx);return;}if(sonAyar)basla(sonAyar);});
@@ -1224,4 +1228,4 @@ $('rOrt').addEventListener('click',function(e){var id=e.target.id;if(id==='roSon
 [].forEach.call(document.querySelectorAll('.temaD'),function(b){b.addEventListener('click',function(){temaDegis();this.blur();});});
 yukle();if(!d.temaV){d.tema='koyu';d.temaV=1;kaydet();}if(!d.sesV){d.sesTus=false;d.sesSalon=false;d.sesV=1;kaydet();}temaUygula();anaCiz();
 (function(){var b=document.body,bl=b.getAttribute('data-bolum');if(!bl)return;var st=b.getAttribute('data-set'),tr=b.getAttribute('data-tur');if(tr&&TURAD[tr])d.sinavTur=tr;
- if(bl==='sinav'){if(st){sbSetK=st;sbMetinAc(sbSetIc()[0]);}else sinavAc();}else goster(bl);window.scrollTo(0,0);if(document.activeElement&&document.activeElement.blur&&bl==='sinav'&&window.innerWidth<960)document.activeElement.blur();})();
+ if(bl==='sinav'){if(st){sbSetK=st;sbMetinAc(sbSetIc()[0]);}else sinavAc();}else goster(bl);window.scrollTo(0,0);if(document.activeElement&&document.activeElement.blur&&(bl==='sinav'||bl==='hiz')&&window.innerWidth<960)document.activeElement.blur();})();
