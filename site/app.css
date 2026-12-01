@@ -241,3 +241,26 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
 
 #seoMetin h1{font-size:22px}
 .yazi{max-width:820px}.yazi h1{font-size:26px}.yazi h2{font-size:19px;margin-top:22px}
+
+.rk{display:none}
+body.rkOn .rk,.rk.rkDolu{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 0 16px;overflow:hidden;color:var(--soluk);font-size:12px;text-align:center}
+.rk small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;opacity:.7}
+body.rkOn .rk:not(.rkDolu){border:1px dashed var(--ana2);border-radius:12px;background:var(--kutu)}
+.rk-ust,.rk-alt{min-height:96px}.rk-ic,.rk-sonuc{min-height:260px}
+.rk-alt{margin-top:8px!important}
+body.rkOn .rk-yan,.rk-yan.rkDolu{display:none}
+@media(min-width:1460px){body:not([data-site]).rkOn .rk-yan,body:not([data-site]) .rk-yan.rkDolu{display:flex;position:fixed;top:26px;right:18px;width:300px;min-height:600px;margin:0}}
+@media(min-width:1460px){body:not([data-site]).rkOn main,body:not([data-site]):has(.rk-yan.rkDolu) main{max-width:calc(100vw - 248px - 336px)}}
+@media(min-width:1780px){body[data-site].rkOn .rk-yan,body[data-site] .rk-yan.rkDolu{display:flex;position:fixed;top:26px;right:18px;width:300px;min-height:600px;margin:0}}
+body.sinavmod .rk,body.dlYaz .rk,section[hidden] .rk{display:none!important}
+@media print{.rk,.altBar{display:none!important}}
+.altBar{display:none}
+@media(max-width:959px){
+.altBar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:repeat(5,1fr);background:var(--ana);border-top:1px solid rgba(255,255,255,.14);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+.altBar a,.altBar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;color:#c9d8ec;font-weight:600;font-size:11px;line-height:1.1;font-family:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+.altBar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.altBar .on{color:#ffd24a}
+body{padding-bottom:60px}
+body.sinavmod{padding-bottom:0}
+body.sinavmod .altBar,body.dokun .altBar,body:has(textarea:focus) .altBar,body:has(input:focus) .altBar{display:none}
+}

@@ -272,6 +272,63 @@ for _f in glob.glob(os.path.join(CIKTI,'*.html')):
     if '@@TS@@' in _t or '@@TY@@' in _t:
         open(_f,'w',encoding='utf-8').write(_t.replace('@@TS@@',TEMAS+'\n').replace('@@TY@@',TEMAY))
 
+# ---- reklam alanlari + mobil alt cubuk
+# AdSense onayi gelince: REKLAM_ID='ca-pub-...' yaz. Reklam birimi kimlikleri (AdSense > Reklamlar > Reklam birimi) REKLAM_SLOT'a girilir.
+# Kimlik bos oldugu surece alanlar gizlidir; yerlesimi gormek icin adresin sonuna ?reklam=1 eklenir.
+REKLAM_ID=''
+REKLAM_SLOT={'ust':'','ic':'','sonuc':'','alt':'','yan':''}
+_RKB={'ust':'728×90 / mobil 320×100','ic':'içerik arası 336×280','sonuc':'sonuç altı 336×280','alt':'sayfa sonu 728×90','yan':'yan sütun 300×600'}
+def rk(tip):
+    if REKLAM_ID and REKLAM_SLOT.get(tip):
+        ic='<small>Reklam</small><ins class="adsbygoogle" style="display:block;width:100%%" data-ad-client="%s" data-ad-slot="%s" data-ad-format="%s" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>'%(REKLAM_ID,REKLAM_SLOT[tip],'vertical' if tip=='yan' else 'auto')
+        return '<div class="rk rk-%s rkDolu">%s</div>'%(tip,ic)
+    return '<div class="rk rk-%s" aria-hidden="true"><i>Reklam alanı · %s</i></div>'%(tip,_RKB[tip])
+RK_CSS="""
+.rk{display:none}
+body.rkOn .rk,.rk.rkDolu{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 0 16px;overflow:hidden;color:var(--soluk);font-size:12px;text-align:center}
+.rk small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;opacity:.7}
+body.rkOn .rk:not(.rkDolu){border:1px dashed var(--ana2);border-radius:12px;background:var(--kutu)}
+.rk-ust,.rk-alt{min-height:96px}.rk-ic,.rk-sonuc{min-height:260px}
+.rk-alt{margin-top:8px!important}
+body.rkOn .rk-yan,.rk-yan.rkDolu{display:none}
+@media(min-width:1460px){body:not([data-site]).rkOn .rk-yan,body:not([data-site]) .rk-yan.rkDolu{display:flex;position:fixed;top:26px;right:18px;width:300px;min-height:600px;margin:0}}
+@media(min-width:1460px){body:not([data-site]).rkOn main,body:not([data-site]):has(.rk-yan.rkDolu) main{max-width:calc(100vw - 248px - 336px)}}
+@media(min-width:1780px){body[data-site].rkOn .rk-yan,body[data-site] .rk-yan.rkDolu{display:flex;position:fixed;top:26px;right:18px;width:300px;min-height:600px;margin:0}}
+body.sinavmod .rk,body.dlYaz .rk,section[hidden] .rk{display:none!important}
+@media print{.rk,.altBar{display:none!important}}
+.altBar{display:none}
+@media(max-width:959px){
+.altBar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:repeat(5,1fr);background:var(--ana);border-top:1px solid rgba(255,255,255,.14);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+.altBar a,.altBar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;color:#c9d8ec;font-weight:600;font-size:11px;line-height:1.1;font-family:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+.altBar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.altBar .on{color:#ffd24a}
+body{padding-bottom:60px}
+body.sinavmod{padding-bottom:0}
+body.sinavmod .altBar,body.dokun .altBar,body:has(textarea:focus) .altBar,body:has(input:focus) .altBar{display:none}
+}
+"""
+open(CIKTI+'/app.css','a',encoding='utf-8').write(RK_CSS)
+_AB=[('index.html','Ana Sayfa','M3 11l9-8 9 8M5 10v10h14V10'),('sinav-simulasyonu.html','Sınav','M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6'),('klavye-hiz-testi.html','Hız Testi','M4 18a9 9 0 1 1 16 0M12 14l4-5'),('adliye-taban-puanlari.html','Tabanlar','M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z')]
+def alt_bar(dosya):
+    x=''.join('<a href="%s"%s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>'%(h,' class="on" aria-current="page"' if h==dosya else '',d,t) for h,t,d in _AB)
+    return '<div class="altBar" role="navigation" aria-label="Hızlı menü">%s<button type="button" onclick="window.scrollTo(0,0);var n=document.querySelector(\'nav\');if(n&&!n.classList.contains(\'acik\'))document.getElementById(\'menuAc\').click();"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button></div>'%x
+RK_JS="<script>if(/[?&]reklam=1/.test(location.search))document.body.classList.add('rkOn');</script>"
+RK_KAFA='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>\n'%REKLAM_ID if REKLAM_ID else ''
+for _f in glob.glob(os.path.join(CIKTI,'*.html')):
+    _t=open(_f,encoding='utf-8').read(); _d=os.path.basename(_f)
+    if '<main>' not in _t or '</main>' not in _t: continue
+    _t=_t.replace('<main>','<main>'+rk('ust'),1)
+    _i=_t.rindex('</main>'); _t=_t[:_i]+rk('alt')+_t[_i:]
+    _t=_t.replace('<div class="bolum">Çalışmalar</div>',rk('ic')+'<div class="bolum">Çalışmalar</div>',1)
+    _t=_t.replace('<div class="kart" id="sInceleme" hidden>',rk('sonuc')+'<div class="kart" id="sInceleme" hidden>',1)
+    if 'data-site="1"' not in _t and _d!='404.html':
+        _h=[m.start() for m in re.finditer(r'<h2',_t)]
+        if len(_h)>=3: _k=_h[2] if len(_h)<8 else _h[len(_h)//2]; _t=_t[:_k]+rk('ic')+_t[_k:]
+    _i=_t.rindex('</body>'); _t=_t[:_i]+rk('yan')+alt_bar(_d)+RK_JS+'\n'+_t[_i:]
+    if RK_KAFA: _t=_t.replace('</head>',RK_KAFA+'</head>',1)
+    open(_f,'w',encoding='utf-8').write(_t)
+if REKLAM_ID: open(CIKTI+'/ads.txt','w').write('google.com, %s, DIRECT, f08c47fec0942fa0\n'%REKLAM_ID.replace('ca-',''))
+
 # onbellek kirici: js/css adreslerine icerik ozeti ekle
 import hashlib
 def _oz(ad): return hashlib.md5(open(os.path.join(CIKTI,ad),'rb').read()).hexdigest()[:8]
