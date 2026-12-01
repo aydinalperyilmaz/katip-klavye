@@ -22,6 +22,9 @@ def nav_yap(aktif):
     def f(mm):
         s=mm.group(1); return '<a data-s="%s" href="%s"%s%s%s>%s</a>'%(s,DOSYA[s],mm.group(2) or '',' class="on"' if s==aktif else '',' aria-current="page"' if s==aktif else '',mm.group(3))
     x=re.sub(r'<button data-s="(\w+)"(?: class="on")?( title="[^"]*")?>(.*?)</button>',f,header)
+    def ik(p): return '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>'%p
+    ek=''.join('<a href="%s"%s>%s<span class="nl">%s</span>%s</a>'%(h,' class="on" aria-current="page"' if aktif==h else '',ik(p),t,r) for h,p,t,r in [('adliyeler.html','M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z','İllere Göre Tabanlar',''),('zabit-katipligi-alimi-sartlar-ve-surec.html','M9 11l2 2 4-4M5 4h14v16H5z','Alım Şartları','<span class="nr">Yeni</span>'),('zabit-katipligi-sozlu-sinav-sorulari.html','M4 5h16v11H9l-5 4z','Sözlü Sorular','<span class="nr">Yeni</span>')])
+    x=re.sub(r'(<a data-s="taban".*?</a>)',lambda m:m.group(1)+ek,x,count=1,flags=re.S)
     return x.replace('<div class="logo" data-git="ana" style="cursor:pointer">','<a class="logo" href="index.html" style="text-decoration:none;color:#fff">').replace('</small></b></div>\n <button id="menuAc"','</small></b></a>\n <button id="menuAc"')
 YASAL='<p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
 u=json.loads(re.search(r'var u=(\[.*?\]);var o=\[\]',veri_js,re.S).group(1))
