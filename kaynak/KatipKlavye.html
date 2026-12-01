@@ -695,7 +695,7 @@ var DERSLER={
  Q:[["Temel sıra — sol el","asdf"],["Temel sıra — sağ el","jklşi"],["Temel sıra — tamamı","asdfghjklşi"],["Üst sıra","qwertyuıopğü"],["Alt sıra","zxcvbnmöç"],["Tüm harfler","qwertyuıopğüasdfghjklşizxcvbnmöç"]]
 };
 var A='katipKlavye_v1';
-var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:true,sesSalon:false,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{},prog:{},uz:{},uzKlv:true,ra:{}};
+var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:false,sesSalon:false,sesV:0,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{},prog:{},uz:{},uzKlv:true,ra:{}};
 function yukle(){try{var s=localStorage.getItem(A);if(s){var v=JSON.parse(s);for(var k in d){if(v[k]!==undefined)d[k]=v[k];}}}catch(e){}}
 function kaydet(){try{localStorage.setItem(A,JSON.stringify(d));}catch(e){}}
 function $(i){return document.getElementById(i);}
@@ -1853,7 +1853,7 @@ $('rTam').addEventListener('click',function(){var k=$('rKart');try{if(document.f
 $('rHarita').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(b&&!b.disabled){USES.tikla();rBasla(Number(b.getAttribute('data-r')));}});
 $('rOrt').addEventListener('click',function(e){var id=e.target.id;if(id==='roSon')rBasla(r.n+1);else if(id==='roTek')rBasla(r.n);else if(id==='roHar')rHaritaAc();});
 [].forEach.call(document.querySelectorAll('.temaD'),function(b){b.addEventListener('click',function(){temaDegis();this.blur();});});
-yukle();if(!d.temaV){d.tema='koyu';d.temaV=1;kaydet();}temaUygula();anaCiz();
+yukle();if(!d.temaV){d.tema='koyu';d.temaV=1;kaydet();}if(!d.sesV){d.sesTus=false;d.sesSalon=false;d.sesV=1;kaydet();}temaUygula();anaCiz();
 (function(){var b=document.body,bl=b.getAttribute('data-bolum');if(!bl)return;var st=b.getAttribute('data-set'),tr=b.getAttribute('data-tur');if(tr&&TURAD[tr])d.sinavTur=tr;
  if(bl==='sinav'){if(st){sbSetK=st;sbMetinAc(sbSetIc()[0]);}else sinavAc();}else goster(bl);window.scrollTo(0,0);if(document.activeElement&&document.activeElement.blur&&bl==='sinav'&&window.innerWidth<960)document.activeElement.blur();})();
 </script>
