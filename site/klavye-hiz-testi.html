@@ -61,6 +61,7 @@
     <div class="satir" style="margin:0"><button class="btn" id="anaF">F klavye dersleri</button><button class="btn gri" id="anaQ">Q klavye dersleri</button></div></div>
    <div class="kart"><h2>Hedefiniz</h2><div id="anaHedef" class="soluk"></div><p style="margin-bottom:0"><button class="btn gri kucuk" data-git="arac">Araçlara git</button></p></div>
    <div class="kart"><h2>Resmî metinle çalış</h2><p class="soluk" style="margin-top:-6px">Bakanlığın yayımladığı metni yapıştırıp sınav biçiminde çalışın.</p><button class="btn gri kucuk" data-git="sinavayar">Kendi metnimi yapıştır</button></div>
+   <div class="kart" id="siraKart" hidden><h2>Bu haftanın en iyileri</h2><p class="soluk" style="margin-top:-6px">3 dakikalık sınav simülasyonunda doğru kelime sayısı. Sonuçlar kullanıcıların kendi denemeleridir, doğrulanmamıştır. Her pazartesi sıfırlanır.</p><ol id="siraListe" style="margin:0;padding-left:22px;line-height:1.9"></ol><p class="soluk" id="siraAlt" style="margin-bottom:0"></p></div>
   </div>
  </div>
  <div class="rk rk-ic" aria-hidden="true"><i>Reklam alanı · içerik arası 336×280</i></div><div class="bolum">Çalışmalar</div>
@@ -140,6 +141,7 @@
   <div id="sKarne"></div>
   <div class="sonuc" id="sKutular"></div>
   <p id="sSeri" class="soluk" hidden></p>
+  <div id="sSira" hidden style="margin:10px 0;padding:12px 14px;border:1px solid var(--cizgi);border-radius:12px;background:var(--kutu)"><b>Haftalık sıralama</b><div class="satir" style="margin:8px 0 0"><input id="sRumuz" maxlength="16" autocomplete="off" placeholder="Rumuzunuz (2-16 harf)" style="max-width:220px"><button class="btn" id="sSiraGonder">Sonucumu gönder</button></div><p class="soluk" id="sSiraBilgi" style="margin:8px 0 0">Yalnızca rumuzunuz ve kelime sayınız gönderilir. Gerçek adınızı yazmanız gerekmez.</p></div>
   <div class="satir"><button class="btn" id="sTekrar">Tekrar dene</button><button class="btn gri" id="sHata">Hatalı kelimelerimle çalış</button><button class="btn gri" id="sPaylas">Sonucu paylaş</button><button class="btn gri" data-git="ist">İstatistiğe git</button></div>
  </div>
  <div class="rk rk-sonuc" aria-hidden="true"><i>Reklam alanı · sonuç altı 336×280</i></div><div class="kart" id="sInceleme" hidden><h2>Metin üzerinde sonuç</h2><p class="soluk"><span class="inc"><span class="d">yeşil</span></span>: doğru · <span class="inc"><span class="y">kırmızı</span></span>: yanlış (parantez içinde sizin yazdığınız) · <span class="inc"><span class="a">turuncu</span></span>: atlanan</p><div class="inc" id="sIncMetin"></div></div>
@@ -288,6 +290,14 @@
   </div>
   <div class="kelimeler" id="hataListe"></div>
  </div>
+ <div class="kart"><h2>Yavaş Yazdığınız Kelimeler</h2>
+  <p class="soluk">Doğru yazdığınız ama harf başına en uzun süren kelimeler. Hız testi, kelime egzersizi ve işaretli çalışmalarda ölçülür. Hata yapmasanız da sizi yavaşlatan kelimeler bunlardır.</p>
+  <div class="satir">
+   <button class="btn" id="yavasBasla">En yavaş 30 kelimeyle çalış</button>
+   <button class="btn kir" id="yavasSil">Listeyi temizle</button>
+  </div>
+  <div class="kelimeler" id="yavasListe"></div>
+ </div>
 </section>
 
 <section id="okuma" hidden>
@@ -411,7 +421,7 @@
 <div class="rk rk-alt" aria-hidden="true"><i>Reklam alanı · sayfa sonu 728×90</i></div></main>
 <footer>Kâtip Klavye bağımsız bir çalışma aracıdır; herhangi bir resmî kurumla bağlantısı yoktur. Özgün metinler çalışma amacıyla yazılmış kurgusal örneklerdir.<span id="cikNot" hidden> “Çıkmış” etiketli metinler Adalet Bakanlığı Personel Genel Müdürlüğünün yayımladığı uygulamalı sınav metinleridir.</span><p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p></footer>
 <script src="veri-metinler.js?v=672fb9ac"></script>
-<script src="app.js?v=07285b08"></script>
+<script src="app.js?v=d76d03b6"></script>
 <div class="rk rk-yan" aria-hidden="true"><i>Reklam alanı · yan sütun 300×600</i></div><div class="altBar" role="navigation" aria-label="Hızlı menü"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Ana Sayfa</a><a href="sinav-simulasyonu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6"/></svg>Sınav</a><a href="klavye-hiz-testi.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/></svg>Hız Testi</a><a href="adliye-taban-puanlari.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>Tabanlar</a><button type="button" onclick="window.scrollTo(0,0);var n=document.querySelector('nav');if(n&&!n.classList.contains('acik'))document.getElementById('menuAc').click();"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button></div><script>if(/[?&]reklam=1/.test(location.search))document.body.classList.add('rkOn');</script>
 </body>
 </html>

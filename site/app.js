@@ -49,7 +49,7 @@ var DERSLER={
  Q:[["Temel sıra — sol el","asdf"],["Temel sıra — sağ el","jklşi"],["Temel sıra — tamamı","asdfghjklşi"],["Üst sıra","qwertyuıopğü"],["Alt sıra","zxcvbnmöç"],["Tüm harfler","qwertyuıopğüasdfghjklşizxcvbnmöç"]]
 };
 var A='katipKlavye_v1';
-var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:false,sesSalon:false,sesV:0,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{},prog:{},uz:{},uzKlv:true,ra:{},hizSure:60,hizTur:'sinavsik'};
+var d={klavye:'F',sure:3,baraj:90,tema:'koyu',temaV:0,bicim:'resmi',metinTur:'karma',yazma:'isaretli',sbFont:20,sbTip:'mono',sbTakip:true,sbCanli:true,sbIsaret:false,sinavTur:'zabit',sesTus:false,sesSalon:false,sesV:0,sesSalonDuzey:70,ozel:'',tus:{},rekor:0,sinavTarih:'',gecmis:[],hatali:{},rekorUzay:0,adim:{},akilli:{},akHedef:150,gun:{},prog:{},uz:{},uzKlv:true,ra:{},hizSure:60,hizTur:'sinavsik',yavas:{},rumuz:''};
 function yukle(){try{var s=localStorage.getItem(A);if(s){var v=JSON.parse(s);for(var k in d){if(v[k]!==undefined)d[k]=v[k];}}}catch(e){}}
 function kaydet(){try{localStorage.setItem(A,JSON.stringify(d));}catch(e){}}
 function $(i){return document.getElementById(i);}
@@ -406,6 +406,8 @@ function tik(){if(!o||o.bitti)return;if(o.rakip&&gecen()*o.rakip/60>=o.kelimeler
 function onayla(yazilan){
  var bek=o.kelimeler[o.i],e=$('k'+o.i);
  o.vurus+=yazilan.length+1;
+ var _n=Date.now(),_dt=_n-(o.sonT||o.basla||_n);o.sonT=_n;
+ if(yazilan===bek&&bek.length>=4&&_dt>0&&_dt<15000&&!o.rakip){var _hz=Math.round(_dt/(bek.length+1));d.yavas[bek]=d.yavas[bek]?Math.round((d.yavas[bek]*2+_hz)/3):_hz;}
  if(yazilan===bek){o.dogru++;o.dogruVurus+=bek.length+1;e.className='dogru';}
  else{o.yanlis++;e.className='yanlis';o.yanlisKelime.push(bek);
   for(var j=0;j<bek.length;j++){if(yazilan.charAt(j)!==bek.charAt(j)){var h=bek.charAt(j).toLocaleLowerCase('tr');o.tusHata[h]=(o.tusHata[h]||0)+1;}}
@@ -429,12 +431,17 @@ function bitir(){
  if(t>0){d.gecmis.push(s);gunEkle(s.sure);if(d.gecmis.length>200)d.gecmis=d.gecmis.slice(-200);if(o.ad==='Ders: Hukuk terimleri')progKaydet('d','hukuk');if(o.ad==='Ders: Rakam ve sayı')progKaydet('d','rakam');
   o.yanlisKelime.forEach(function(k){d.hatali[k]=(d.hatali[k]||0)+1;});
   for(var kk in o.tusHata)d.tus[kk]=(d.tus[kk]||0)+o.tusHata[kk];
+  var yv=Object.keys(d.yavas);if(yv.length>400){yv.sort(function(a,b){return d.yavas[a]-d.yavas[b];}).slice(0,yv.length-400).forEach(function(k){delete d.yavas[k];});}
   var an=Object.keys(d.hatali);if(an.length>300){an.sort(function(a,b){return d.hatali[a]-d.hatali[b];}).slice(0,an.length-300).forEach(function(k){delete d.hatali[k];});}
   kaydet();}
  sonucCiz(s);
 }
-var sonSonuc=null;
-function sonucCiz(s){sonSonuc=s;var _g=gunDurum();$('sSeri').hidden=!(_g.seri>1);$('sSeri').innerHTML=_g.seri>1?'<b>'+_g.seri+' gündür</b> üst üste çalışıyorsunuz. Seriyi bozmayın.':'';
+var sonSonuc=null,SITE=document.body.getAttribute('data-site')==='1';
+function siraCiz(v){if(!v||!v.liste)return;var k=$('siraKart');if(!k)return;k.hidden=false;
+ $('siraListe').innerHTML=v.liste.slice(0,10).map(function(x){return '<li><b>'+esc(x.ad)+'</b> <span class="soluk">·</span> '+Number(x.k)+' kelime</li>';}).join('');
+ $('siraAlt').textContent=v.liste.length?(v.toplam>10?'Bu hafta '+v.toplam+' kişi sonuç gönderdi.':''):'Bu hafta henüz sonuç yok. Sınav simülasyonunu bitirip ilk sıraya siz yazılın.';}
+function siraYukle(){if(!SITE||!window.fetch)return;fetch('/api/sira').then(function(r){return r.ok?r.json():null;}).then(siraCiz).catch(function(){});}
+function sonucCiz(s){sonSonuc=s;var _tt=s.dogru+s.yanlis;$('sSira').hidden=!(SITE&&window.fetch&&s.sinav&&d.sure===3&&s.sure>=179&&s.dogru>=1&&s.yanlis*100<=25*_tt&&!(s.atlanan>=22));$('sRumuz').value=d.rumuz||'';$('sSiraGonder').disabled=false;$('sSiraBilgi').textContent='Yalnızca rumuzunuz ve kelime sayınız gönderilir. Gerçek adınızı yazmanız gerekmez.';var _g=gunDurum();$('sSeri').hidden=!(_g.seri>1);$('sSeri').innerHTML=_g.seri>1?'<b>'+_g.seri+' gündür</b> üst üste çalışıyorsunuz. Seriyi bozmayın.':'';
  $('sBaslik').textContent=s.ad+' — Sonuç';$('sInceleme').hidden=true;
  var r='';
  if(s.sinav){var tam=s.sure>=d.sure*60-1;
@@ -496,6 +503,8 @@ function dersCiz(){
 function hataCiz(){
  var l=Object.keys(d.hatali).sort(function(a,b){return d.hatali[b]-d.hatali[a];});
  tusCiz();
+ var yl=Object.keys(d.yavas).sort(function(a,b){return d.yavas[b]-d.yavas[a];}).slice(0,40);
+ $('yavasListe').innerHTML=yl.length?yl.map(function(x){return '<span>'+esc(x)+' <small class="soluk">'+(d.yavas[x]/1000).toFixed(2).replace('.',',')+' sn/harf</small></span>';}).join(''):'<span>Henüz ölçüm yok. Bir hız testi yapın.</span>';
  $('hataListe').innerHTML=l.length?l.map(function(x){return '<span>'+esc(x)+' <small class="soluk">×'+d.hatali[x]+'</small></span>';}).join(''):'<span>Liste boş.</span>';
 }
 function istCiz(){
@@ -797,6 +806,10 @@ $('yenile').addEventListener('click',function(){if(sonAyar)basla(sonAyar);});
 $('bitir').addEventListener('click',function(){if(o&&!o.bitti){if(o.dogru+o.yanlis===0){goster('ana');}else bitir();}});
 $('sTekrar').addEventListener('click',function(){if(sonSb){sbBasla(sonSb.ad,sonSb.w,sonSb.idx);return;}if(sonAyar)basla(sonAyar);});
 $('sHata').addEventListener('click',function(){hataCalis(3);});
+$('sSiraGonder').addEventListener('click',function(){var s=sonSonuc,ad=$('sRumuz').value.trim(),bl=$('sSiraBilgi'),dg=this;if(!s)return;if(ad.length<2){bl.textContent='Önce bir rumuz yazın.';return;}dg.disabled=true;bl.textContent='Gönderiliyor…';
+ fetch('/api/sira',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ad:ad,k:s.dogru,y:s.yanlis})}).then(function(r){return r.json().then(function(v){return [r.ok,v];});}).then(function(x){if(x[0]&&x[1].tamam){d.rumuz=ad;kaydet();bl.innerHTML='Gönderildi. Bu hafta <b>'+x[1].toplam+'</b> kişi içinde <b>'+x[1].sira+'.</b> sıradasınız.';siraCiz(x[1]);}else{dg.disabled=false;bl.textContent=(x[1]&&x[1].mesaj)||'Sıralama şu an kullanılamıyor.';}}).catch(function(){dg.disabled=false;bl.textContent='Sıralama şu an kullanılamıyor.';});});
+$('yavasBasla').addEventListener('click',function(){var l=Object.keys(d.yavas).sort(function(a,b){return d.yavas[b]-d.yavas[a];}).slice(0,30);if(!l.length){alert('Henüz ölçüm yok. Önce bir hız testi yapın.');return;}basla({ad:'Yavaş Kelime Çalışması',sure:120,kelimeler:function(){var w=[];for(var i=0;i<4;i++)w=w.concat(karistir(l));return w;}});});
+$('yavasSil').addEventListener('click',function(){if(confirm('Yavaş kelime ölçümleri silinsin mi?')){d.yavas={};kaydet();hataCiz();}});
 $('hataBasla').addEventListener('click',function(){hataCalis(Number($('hataTekrar').value));});
 $('hataSil').addEventListener('click',function(){if(confirm('Hatalı kelime listesi silinsin mi?')){d.hatali={};kaydet();hataCiz();}});
 $('istSil').addEventListener('click',function(){if(confirm('Tüm deneme geçmişi silinsin mi?')){d.gecmis=[];kaydet();istCiz();}});
@@ -1228,4 +1241,5 @@ $('rOrt').addEventListener('click',function(e){var id=e.target.id;if(id==='roSon
 [].forEach.call(document.querySelectorAll('.temaD'),function(b){b.addEventListener('click',function(){temaDegis();this.blur();});});
 yukle();if(!d.temaV){d.tema='koyu';d.temaV=1;kaydet();}if(!d.sesV){d.sesTus=false;d.sesSalon=false;d.sesV=1;kaydet();}temaUygula();anaCiz();
 (function(){var b=document.body,bl=b.getAttribute('data-bolum');if(!bl)return;var st=b.getAttribute('data-set'),tr=b.getAttribute('data-tur');if(tr&&TURAD[tr])d.sinavTur=tr;
+ if(bl==='ana')siraYukle();
  if(bl==='sinav'){if(st){sbSetK=st;sbMetinAc(sbSetIc()[0]);}else sinavAc();}else goster(bl);window.scrollTo(0,0);if(document.activeElement&&document.activeElement.blur&&(bl==='sinav'||bl==='hiz')&&window.innerWidth<960)document.activeElement.blur();})();
