@@ -430,7 +430,8 @@ function bitir(){
   kaydet();}
  sonucCiz(s);
 }
-function sonucCiz(s){
+var sonSonuc=null;
+function sonucCiz(s){sonSonuc=s;var _g=gunDurum();$('sSeri').hidden=!(_g.seri>1);$('sSeri').innerHTML=_g.seri>1?'<b>'+_g.seri+' gündür</b> üst üste çalışıyorsunuz. Seriyi bozmayın.':'';
  $('sBaslik').textContent=s.ad+' — Sonuç';$('sInceleme').hidden=true;
  var r='';
  if(s.sinav){var tam=s.sure>=d.sure*60-1;
@@ -628,6 +629,21 @@ $('sbGiris').addEventListener('input',function(){if(!sb||sb.bitti)return;if(!sb.
  if(d.sbTakip){var e=$('sw'+Math.min(n,sb.w.length-1));if(e)$('sbMetin').scrollTop=Math.max(0,e.offsetTop-$('sbMetin').offsetTop-d.sbFont*2.2);}});
 $('sbGiris').addEventListener('keydown',function(e){if(e.key==='Escape'&&sonSb){e.preventDefault();sinavModKapat();sbBasla(sonSb.ad,sonSb.w,sonSb.idx);}});
 $('sbSinavMod').addEventListener('click',sinavModBasla);
+
+function paylasKart(s){var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d'),g=x.createRadialGradient(540,120,50,540,500,1200);g.addColorStop(0,'#1a3f7c');g.addColorStop(1,'#0a1730');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.textAlign='center';x.font='800 54px Arial,sans-serif';var a='Kâtip',b='Klavye',wa=x.measureText(a).width,wb=x.measureText(b).width,x0=540-(wa+wb)/2;x.textAlign='left';x.fillStyle='#fff';x.fillText(a,x0,150);x.fillStyle='#ffd24a';x.fillText(b,x0+wa,150);x.textAlign='center';
+ var dk=Math.round(s.sure/6)/10,sureY=(s.sure%60===0?(s.sure/60)+' dakikada':(s.sure<60?s.sure+' saniyede':String(dk).replace('.',',')+' dakikada'));
+ x.fillStyle='#dfe6ff';x.font='700 58px Arial,sans-serif';x.fillText(sureY,540,420);
+ x.fillStyle='#ffd24a';x.font='800 330px Arial,sans-serif';x.fillText(String(s.dogru),540,730);
+ x.fillStyle='#fff';x.font='800 76px Arial,sans-serif';x.fillText('doğru kelime',540,850);
+ x.fillStyle='#9fb3dc';x.font='600 44px Arial,sans-serif';x.fillText('Yanlış '+s.yanlis+'  ·  Doğruluk %'+s.acc+(s.sinav?'  ·  '+s.mod:''),540,950);
+ var gd=gunDurum();if(gd.seri>1){x.fillStyle='#ffd24a';x.font='700 44px Arial,sans-serif';x.fillText(gd.seri+' gündür üst üste çalışıyorum',540,1030);}
+ x.fillStyle='#ffd24a';var bw=620,bh=110,bx=540-bw/2,by=1130,r=26;x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.fill();
+ x.fillStyle='#0b1730';x.font='800 54px Arial,sans-serif';x.fillText('katipklavyesi.com',540,1204);
+ x.fillStyle='#9fb3dc';x.font='600 36px Arial,sans-serif';x.fillText('Sen kaç yazıyorsun? Ücretsiz, kayıt yok.',540,1295);return c;}
+$('sPaylas').addEventListener('click',function(){if(!sonSonuc)return;var c=paylasKart(sonSonuc),ad='katipklavye-sonuc.png';
+ function indir(){var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=ad;document.body.appendChild(a);a.click();a.remove();}
+ try{c.toBlob(function(bl){try{var dosya=new File([bl],ad,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[dosya]})){navigator.share({files:[dosya],text:sonSonuc.dogru+' doğru kelime yazdım. Sen kaç yazıyorsun? katipklavyesi.com'}).catch(function(){});}else indir();}catch(e){indir();}},'image/png');}catch(e){indir();}});
 $('sbCik').addEventListener('click',function(){sinavModKapat();if(sonSb)sbBasla(sonSb.ad,sonSb.w,sonSb.idx);});
 $('sbBitir').addEventListener('click',function(){if(sb&&!sb.bitti){if(!sb.basla){$('sbGiris').focus();}else sbBitir(false);}});
 $('sbYeniden').addEventListener('click',function(){if(sonSb)sbBasla(sonSb.ad,sonSb.w,sonSb.idx);});

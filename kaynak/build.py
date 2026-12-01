@@ -23,7 +23,7 @@ def nav_yap(aktif):
         s=mm.group(1); return '<a data-s="%s" href="%s"%s%s%s>%s</a>'%(s,DOSYA[s],mm.group(2) or '',' class="on"' if s==aktif else '',' aria-current="page"' if s==aktif else '',mm.group(3))
     x=re.sub(r'<button data-s="(\w+)"(?: class="on")?( title="[^"]*")?>(.*?)</button>',f,header)
     return x.replace('<div class="logo" data-git="ana" style="cursor:pointer">','<a class="logo" href="index.html" style="text-decoration:none;color:#fff">').replace('</small></b></div>\n <button id="menuAc"','</small></b></a>\n <button id="menuAc"')
-YASAL='<p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
+YASAL='<p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
 u=json.loads(re.search(r'var u=(\[.*?\]);var o=\[\]',veri_js,re.S).group(1))
 def sade(t): 
     t=t.lower().replace('i̇','i'); return re.sub(r'[^a-zçğıöşüâîû\s]','',t)
@@ -132,6 +132,12 @@ def dosya_ad(ad):
     return (slug(ad[:-4])+'-bolge-adliye-mahkemesi' if ad.endswith(' BAM') else slug(ad)+'-adliyesi')+'-zabit-katipligi-taban-puani.html'
 ADL=sorted(A.values(),key=lambda r:slug(r['ad']))
 UYARI='<p class="soluk"><b>Bu rakamlar resmî değildir.</b> Adayların ve sınav hazırlık hesaplarının paylaştığı sonuçlardan derlenmiştir, hatalı ya da eksik olabilir. Başvuru kararınızı vermeden önce ilgili adalet komisyonunun kendi ilanına bakın. Yanlış gördüğünüz bir rakamı '+(EPOSTA or 'bize')+' adresine bildirebilirsiniz.</p>'
+ILCE={'Akşehir':'Konya','Alanya':'Antalya','Alaşehir':'Manisa','Anamur':'Mersin','Ankara Batı':'Ankara','Bafra':'Samsun','Bakırköy':'İstanbul','Bandırma':'Balıkesir','Bergama':'İzmir','Betüşşebap':'Şırnak','Beyşehir':'Konya','Biga':'Çanakkale','Birecik':'Şanlıurfa','Bismil':'Diyarbakır','Bodrum':'Muğla','Boğazlıyan':'Yozgat','Bolvadin':'Afyonkarahisar','Boyabat':'Sinop','Burhaniye':'Balıkesir','Çarşamba':'Samsun','Çerkezköy':'Tekirdağ','Çeşme':'İzmir','Ceyhan':'Adana','Cizre':'Şırnak','Çorlu':'Tekirdağ','Develi':'Kayseri','Dinar':'Afyonkarahisar','Doğubayazıt':'Ağrı','Dörtyol':'Hatay','Elbistan':'Kahramanmaraş','Elmalı':'Antalya','Erbaa':'Tokat','Erciş':'Van','Ereğli':'Zonguldak','Ergani':'Diyarbakır','Ermenek':'Karaman','Fatsa':'Ordu','Fethiye':'Muğla','Gaziosmanpaşa':'İstanbul','Gebze':'Kocaeli','Gemlik':'Bursa','Hınıs':'Erzurum','İnebolu':'Kastamonu','İnegöl':'Bursa','İskenderun':'Hatay','İslahiye':'Gaziantep','İstanbul Anadolu':'İstanbul','Kadirli':'Osmaniye','Kahta':'Adıyaman','Karşıyaka':'İzmir','Keşan':'Edirne','Kırıkhan':'Hatay','Konya Ereğli':'Konya','Küçükçekmece':'İstanbul','Manavgat':'Antalya','Menemen':'İzmir','Merzifon':'Amasya','Midyat':'Mardin','Milas':'Muğla','Mustafakemalpaşa':'Bursa','Nazilli':'Aydın','Nizip':'Gaziantep','Oltu':'Erzurum','Patnos':'Ağrı','Polatlı':'Ankara','Reyhanlı':'Hatay','Salihli':'Manisa','Şebinkarahisar':'Giresun','Seydişehir':'Konya','Silifke':'Mersin','Silivri':'İstanbul','Siverek':'Şanlıurfa','Soma':'Manisa','Sungurlu':'Çorum','Tarsus':'Mersin','Tatvan':'Bitlis','Tavşanlı':'Kütahya','Torbalı':'İzmir','Turgutlu':'Manisa','Uludere':'Şırnak','Ünye':'Ordu','Vezirköprü':'Samsun','Viranşehir':'Şanlıurfa','Yalvaç':'Isparta','Yüksekova':'Hakkari','Zile':'Tokat'}
+def il_of(ad):
+    b=ad[:-4] if ad.endswith((' BAM',' BİM')) else ad
+    b='Afyonkarahisar' if b=='Afyon' else b
+    return ILCE.get(b,b)
+def il_dosya(il): return slug(il)+'-zabit-katipligi-taban-puanlari.html'
 ADL_URL=[]
 for n,r in enumerate(ADL):
     ad=r['ad']; T=tamad(ad); cum=[]; sat=''
@@ -157,10 +163,11 @@ for n,r in enumerate(ADL):
         hesap='<h2>Kelime sayınız yetiyor mu?</h2><div class="satir"><label>3 dakikada yazdığınız doğru kelime<input type="number" id="adK" min="0" max="400" placeholder="örnek: %d"></label></div><p id="adS" class="okuma">Kelime sayınızı yazın; %s son tabanıyla (%d kelime) karşılaştıralım.</p><script>document.getElementById("adK").addEventListener("input",function(){var n=Number(this.value)||0,t=%d,s=document.getElementById("adS");if(!n){s.textContent="Kelime sayınızı yazın.";return;}s.innerHTML=n>=t?"<b>Yetiyor.</b> Son tabanın "+(n-t)+" kelime üstündesiniz. Taban her alımda değişir; payınız ne kadar genişse o kadar iyi.":"<b>"+(t-n)+" kelime eksik.</b> Son taban "+t+" kelime. Sınav simülasyonunda bu hedefle çalışın."+(n<90?" Ayrıca 90 kelimelik barajın da altındasınız.":"");});</script>'%(son,T,son,son)
     onc=ADL[n-1]; snr=ADL[(n+1)%len(ADL)]
     govde='<h1>%s zabıt kâtipliği taban kelime ve KPSS puanı</h1>%s'%(T,giris)
+    govde+='<p><a class="btn" href="sinav-simulasyonu.html">Kaç kelime yazdığını ölç (3 dakika)</a></p>'+hesap
     if sat: govde+='<div style="overflow-x:auto"><table><tr><th>Alım</th><th>Kontenjan</th><th>Kaç kelime ile kapattı</th><th>KPSS lise</th><th>KPSS önlisans</th><th>KPSS lisans</th></tr>%s</table></div>'%sat
-    govde+=UYARI+hesap+ek
+    govde+=UYARI+ek
     govde+='<h2>Bu adliyeye hazırlanın</h2><p><a class="btn" href="sinav-simulasyonu.html">Sınav simülasyonunu başlat</a> <a class="btn gri" href="zabit-katipligi-2026-sinav-metinleri.html">Çıkmış sınav metinleri</a> <a class="btn gri" href="klavye-dersleri.html">Klavye dersleri</a></p>'
-    govde+='<p class="soluk">Diğer adliyeler: <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="adliyeler.html">Bütün adliyeler</a> · <a href="adliye-taban-puanlari.html">Karşılaştırmalı tablo</a></p>'%(dosya_ad(onc['ad']),html.escape(tamad(onc['ad'])),dosya_ad(snr['ad']),html.escape(tamad(snr['ad'])))
+    govde+='<p class="soluk">Diğer adliyeler: <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s ilindeki adliyeler</a> · <a href="adliyeler.html">Bütün adliyeler</a> · <a href="adliye-taban-puanlari.html">Karşılaştırmalı tablo</a></p>'%(dosya_ad(onc['ad']),html.escape(tamad(onc['ad'])),dosya_ad(snr['ad']),html.escape(tamad(snr['ad'])),il_dosya(il_of(ad)),html.escape(il_of(ad)))
     bas='%s Zabıt Kâtipliği Taban Kelime ve KPSS Puanı | Kâtip Klavye'%T
     des='%s zabıt kâtipliği alımında kaç kelime ve kaç KPSS ile kapattı? %s Kelime sayınızı yazın, yetip yetmediğini görün.'%(T,re.sub('<[^>]+>','','; '.join(cum[:2]))+'.' if cum else '')
     yasal(dosya_ad(ad),bas,des[:300],govde); ADL_URL.append(dosya_ad(ad))
@@ -168,6 +175,76 @@ _li=''.join('<li><a href="%s">%s</a>%s</li>'%(dosya_ad(r['ad']),html.escape(tama
 yasal('adliyeler.html','Adliyelere Göre Zabıt Kâtipliği Taban Kelime ve KPSS Puanları | Kâtip Klavye','%d adliye ve bölge adliye mahkemesi için zabıt kâtipliği klavye taban kelime sayıları ve KPSS taban puanları. Adliyenizi seçin.'%len(ADL),
  '<h1>Adliyelere göre zabıt kâtipliği taban kelime ve KPSS puanları</h1><p>Aşağıda %d adliye ve bölge adliye mahkemesinin sayfası var. Her sayfada o adliyenin son alımlardaki taban kelime sayısı, KPSS taban puanları, kontenjanı ve sınavda kullanılan klavye bilgisi yer alır. Hepsini tek tabloda karşılaştırmak için <a href="adliye-taban-puanlari.html">karşılaştırmalı tabloyu</a> kullanın.</p>%s<ul style="columns:2;padding-left:18px;line-height:1.9">%s</ul>'%(len(ADL),UYARI,_li))
 ADL_URL.append('adliyeler.html')
+
+# ---- il sayfaları
+IL={}
+for r in ADL: IL.setdefault(il_of(r['ad']),[]).append(r)
+def _son(r):
+    g=[z['kel'] for z in r['k25'] if z['tur']=='Genel' and z['kel']]
+    return (r['k26'][0] if r['k26'] else None, g[0] if g else None, sum(z['kon'] or 0 for z in r['k25']) or None)
+for il,L in sorted(IL.items(),key=lambda x:slug(x[0])):
+    sat=''
+    for r in L:
+        a,b,c=_son(r)
+        sat+='<tr><td><a href="%s">%s</a></td><td class="buyuk">%s</td><td>%s</td><td>%s</td></tr>'%(dosya_ad(r['ad']),html.escape(tamad(r['ad'])),('%d <small>kelime</small>'%a) if a else '—',('%d kelime'%b) if b else '—',('%d kişi'%c) if c else '—')
+    g='<h1>%s zabıt kâtipliği taban kelime ve KPSS puanları</h1><p>%s ilinde elimizde verisi olan %d adliye var. Aşağıda her birinin son alımlardaki taban kelime sayısı yer alıyor; KPSS tabanları ve ayrıntı için adliyenin adına tıklayın. Taban kelime, o adliyeye yerleşen son adayın uygulamalı sınavda 3 dakikada yazdığı doğru kelime sayısıdır; baraj her yerde 90 kelimedir.</p><p><a class="btn" href="sinav-simulasyonu.html">Kaç kelime yazdığını ölç (3 dakika)</a></p><div style="overflow-x:auto"><table><tr><th>Adliye</th><th>2026 tabanı</th><th>2025 tabanı</th><th>2025 kontenjanı</th></tr>%s</table></div>%s<p class="soluk"><a href="adliyeler.html">Bütün adliyeler</a> · <a href="adliye-taban-puanlari.html">Karşılaştırmalı tablo</a> · <a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a></p>'%(html.escape(il),html.escape(il),len(L),sat,UYARI)
+    yasal(il_dosya(il),'%s Zabıt Kâtipliği Taban Kelime ve KPSS Puanları | Kâtip Klavye'%il,'%s ilindeki adliyelerde zabıt kâtipliği alımı kaç kelime ve kaç KPSS ile kapattı? %d adliyenin taban kelime sayıları tek sayfada.'%(il,len(L)),g); ADL_URL.append(il_dosya(il))
+_ilL=''.join('<a href="%s">%s</a> · '%(il_dosya(il),html.escape(il)) for il in sorted(IL,key=slug))[:-3]
+
+# ---- alım şartları ve süreç
+yasal('zabit-katipligi-alimi-sartlar-ve-surec.html','Zabıt Kâtipliği Alımı: Şartlar, Aşamalar ve Klavye Sınavı Kuralları | Kâtip Klavye','Zabıt kâtipliği alımı nasıl işler? KPSS ile çağrı, 3 dakikalık klavye sınavı, sözlü sınav; 2025 yönetmelik değişikliğiyle gelen yeni kurallar.',
+ '<h1>Zabıt kâtipliği alımı: şartlar, aşamalar ve klavye sınavı kuralları</h1><p>Bu sayfa alım sürecini özetler. Başvuru tarihleri, kontenjanlar ve o alıma özel şartlar her seferinde Adalet Bakanlığının ilanıyla duyurulur; <b>bağlayıcı olan ilandır</b>. Güncel duyurular için <a href="https://pgm.adalet.gov.tr" rel="noopener" target="_blank">Adalet Bakanlığı Personel Genel Müdürlüğü</a> sayfasına bakın.</p>'
+ '<h2>Üç aşama</h2><ol><li><b>KPSS puanıyla başvuru ve çağrı.</b> Adaylar KPSS puanına göre sıralanır; uygulamalı sınava ilan edilen kadronun <b>10 katı</b> aday çağrılır (eskiden 20 katıydı).</li><li><b>Uygulamalı (klavye) sınavı.</b> Verilen metinden 3 dakikada en az 90 doğru kelime yazmak gerekir.</li><li><b>Sözlü sınav.</b> Uygulamalı sınavda başarılı olanlar sözlü sınava alınır.</li></ol>'
+ '<h2>Klavye sınavında elenme nedenleri</h2><ul><li>3 dakikada 90 doğru kelimenin altında kalmak.</li><li>Yanlış kelimelerin, yazılan kelimelerin %25’ini geçmesi (eskiden sınır %40’tı).</li><li>22 ve üzeri kelime atlamak.</li></ul><p>Klavye düzenini (F ya da Q) başvuruda aday seçer.</p>'
+ '<h2>2025 değişikliğiyle gelenler</h2><p>30 Mayıs 2025 tarihli Resmî Gazete’de yayımlanan yönetmelik değişikliğiyle:</p><ul><li>35 yaş üst sınırı kaldırıldı.</li><li>Bilgisayar sertifikası şartı kaldırıldı.</li><li>Hukuk ve adalet bölümü mezunlarına kontenjanın %50’sine kadar öncelik tanınabiliyor.</li><li>Klavye sınavında yanlış oranı sınırı %40’tan %25’e indi; uygulamalı sınava çağrılan aday sayısı kadronun 20 katından 10 katına düştü.</li></ul><p class="soluk">Bu özet bilgi amaçlıdır, resmî metnin yerini tutmaz. Kurallar alımdan alıma değişebilir; başvurduğunuz ilanı ve yönetmeliğin güncel hâlini okuyun.</p>'
+ '<h2>Hazırlık</h2><p><a class="btn" href="sinav-simulasyonu.html">Sınav simülasyonunu başlat</a> <a class="btn gri" href="adliyeler.html">Adliye taban kelimeleri</a> <a class="btn gri" href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a></p>')
+ADL_URL.append('zabit-katipligi-alimi-sartlar-ve-surec.html')
+
+# ---- sözlü sınav soruları
+SOZLU=[('Yargı teşkilatı',[
+ ('Adli yargıda ilk derece mahkemeleri hangileridir?','Hukuk mahkemeleri (sulh hukuk, asliye hukuk ve özel görevli hukuk mahkemeleri) ile ceza mahkemeleridir (asliye ceza, ağır ceza ve özel görevli ceza mahkemeleri).'),
+ ('İstinaf nedir, hangi mahkeme bakar?','İlk derece mahkemesi kararının ikinci derecede incelenmesidir. Adli yargıda bölge adliye mahkemeleri, idari yargıda bölge idare mahkemeleri bakar.'),
+ ('Temyiz mercii neresidir?','Adli yargıda Yargıtay, idari yargıda Danıştay.'),
+ ('İdari yargının ilk derece mahkemeleri hangileridir?','İdare mahkemeleri ve vergi mahkemeleri.'),
+ ('Anayasa Mahkemesi kaç üyeden oluşur?','15 üyeden.'),
+ ('Hâkimler ve Savcılar Kurulu kaç üyelidir, başkanı kimdir?','13 üyelidir; başkanı Adalet Bakanıdır.'),
+ ('Uyuşmazlık Mahkemesinin görevi nedir?','Adli ve idari yargı mercileri arasındaki görev ve hüküm uyuşmazlıklarını kesin olarak çözmek.'),
+ ('Yüce Divan sıfatıyla hangi mahkeme yargılama yapar?','Anayasa Mahkemesi.'),
+ ('Sayıştay ne iş yapar?','Kamu idarelerinin gelir, gider ve mallarını Türkiye Büyük Millet Meclisi adına denetler.')]),
+ ('Kâtiplik ve kalem işleri',[
+ ('Zabıt kâtibinin başlıca görevleri nelerdir?','Duruşma tutanağını yazmak, dosyaları düzenli tutmak, yazışmaları ve tebligat işlemlerini hazırlamak, işlemleri UYAP üzerinden yürütmek.'),
+ ('UYAP neyin kısaltmasıdır?','Ulusal Yargı Ağı Bilişim Sistemi.'),
+ ('Duruşma tutanağını kimler imzalar?','Hâkim (heyet hâlinde çalışan mahkemede başkan) ve zabıt kâtibi.'),
+ ('Tebligat nedir?','Hukuki bir işlemin, ilgilisine kanuna uygun biçimde yazılı olarak bildirilmesidir.'),
+ ('Müzekkere nedir?','Mahkemenin ya da savcılığın bir kurumdan bilgi, belge ya da işlem istemek için yazdığı resmî yazıdır.'),
+ ('Tensip zaptı nedir?','Dava açıldıktan sonra duruşma gününün ve yapılacak ön işlemlerin belirlendiği tutanaktır.'),
+ ('Celse ne demektir?','Duruşmanın her bir oturumudur.'),
+ ('Keşif nedir?','Hâkimin uyuşmazlık konusunu yerinde ya da mahkemede bizzat inceleyerek bilgi edinmesidir.'),
+ ('Bilirkişi kimdir?','Çözümü özel ya da teknik bilgi gerektiren konularda görüşüne başvurulan uzmandır.'),
+ ('İstinabe (talimat) nedir?','Bir mahkemenin, kendi yargı çevresi dışındaki bir işlemin yapılmasını başka yerdeki mahkemeden istemesidir.'),
+ ('Gerekçeli karar nedir?','Hükmün dayandığı olguların ve hukuki nedenlerin açıklandığı yazılı karardır.'),
+ ('Kesinleşme şerhi nedir?','Kararın kesinleştiğini ve hangi tarihte kesinleştiğini gösteren, karara düşülen açıklamadır.'),
+ ('İddianameyi kim düzenler?','Cumhuriyet savcısı düzenler; mahkemenin kabul etmesiyle kamu davası açılmış olur.'),
+ ('Ceza davasında sanık, müşteki ve katılan kimdir?','Sanık hakkında dava açılan kişidir; müşteki şikâyetçidir; katılan, kamu davasına katılma talebi kabul edilen kişidir.')]),
+ ('Anayasa ve genel kültür',[
+ ('Yürürlükteki anayasa hangi yıl kabul edilmiştir?','1982.'),
+ ('Türkiye Büyük Millet Meclisi kaç milletvekilinden oluşur?','600.'),
+ ('Cumhurbaşkanının görev süresi kaç yıldır?','5 yıl. Bir kimse en fazla iki defa Cumhurbaşkanı seçilebilir.'),
+ ('Seçme yaşı kaçtır?','18.'),
+ ('Atatürk ilkeleri nelerdir?','Cumhuriyetçilik, milliyetçilik, halkçılık, devletçilik, laiklik ve inkılapçılık.'),
+ ('İstiklal Marşı’nı kim yazmıştır, ne zaman kabul edilmiştir?','Mehmet Âkif Ersoy yazmıştır; 12 Mart 1921’de kabul edilmiştir.'),
+ ('Türkiye Büyük Millet Meclisi ne zaman açılmıştır?','23 Nisan 1920.'),
+ ('Cumhuriyet ne zaman ilan edilmiştir?','29 Ekim 1923.'),
+ ('Devlet memurlarının tabi olduğu temel kanun hangisidir?','657 sayılı Devlet Memurları Kanunu.')]),
+ ('Kişisel sorular',[
+ ('Kendinizi tanıtır mısınız?','Kısa tutun: eğitim, varsa iş deneyimi, bu göreve uygun bir iki özellik. Ezber cümle yerine kendi cümlenizle, bir dakikayı geçmeden anlatın.'),
+ ('Neden zabıt kâtibi olmak istiyorsunuz?','Görevin ne olduğunu bildiğinizi gösterin: duruşma tutanağı, dosya düzeni, süreli işler. Düzenli ve dikkatli çalışmaya yatkınlığınızı somut bir örnekle anlatın.'),
+ ('Yoğun iş yükü altında nasıl çalışırsınız?','Öncelik sıralaması yaptığınızı, süreli işleri öne aldığınızı ve hatayı azaltmak için kontrol alışkanlığınızı anlatın.')])]
+_sz=''.join('<h2>%s</h2>%s'%(b,''.join('<details style="margin:8px 0;padding:10px 14px;border:1px solid var(--cizgi);border-radius:10px"><summary style="cursor:pointer;font-weight:600">%s</summary><p style="margin:8px 0 0">%s</p></details>'%(q,a) for q,a in L)) for b,L in SOZLU)
+yasal('zabit-katipligi-sozlu-sinav-sorulari.html','Zabıt Kâtipliği Sözlü Sınav Soruları ve Cevapları | Kâtip Klavye','Zabıt kâtipliği sözlü sınavına hazırlık: yargı teşkilatı, kalem terimleri, anayasa ve genel kültür soruları, kısa cevaplarıyla.',
+ '<h1>Zabıt kâtipliği sözlü sınav soruları</h1><p>Sözlü sınavda sık sorulan konulardan %d soru. Soruya tıklayınca cevabı açılır; önce kendiniz cevaplayıp sonra kontrol edin.</p><p class="soluk">Bu sorular çalışma amaçlıdır; sınavda sorulacak soruların listesi değildir. Mevzuat değişebilir, güncel hâlini kontrol edin.</p>%s<p><a class="btn" href="sinav-simulasyonu.html">Klavye sınavına çalış</a> <a class="btn gri" href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a></p>'%(sum(len(L) for _,L in SOZLU),_sz))
+ADL_URL.append('zabit-katipligi-sozlu-sinav-sorulari.html')
+_p=os.path.join(CIKTI,'adliyeler.html');_t=open(_p,encoding='utf-8').read().replace('<ul style="columns:2','<p><b>İllere göre:</b> '+_ilL+'</p><p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a></p><ul style="columns:2',1);open(_p,'w',encoding='utf-8').write(_t)
 
 # ---- memur maaşı sayfası (maas.katipklavyesi.com gömülü)
 MAAS_GOVDE=('<h1>Memur maaşın ne eder?</h1><p>Maaşını yaz; kaç gram altın, kaç dolar ettiğini, Ocak\'tan beri enflasyon karşısında ne kadar eridiğini ve 2027 zammının neyi karşılayacağını gör. '
