@@ -354,7 +354,7 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
    <label>Yazı boyutu<span class="sbGrup"><button class="btn gri kucuk" id="sbKucult">A−</button><button class="btn gri kucuk" id="sbBuyut">A+</button></span></label>
    <label class="yatay" title="Açık: yazdığınız kelimeler renklenir (çalışma). Kapalı: gerçek sınav gibi."><input type="checkbox" id="sbIsaret"> Kelime işaretleme</label>
    <label class="yatay"><input type="checkbox" id="sbTakip"> Satır takibi</label>
-   <label class="yatay"><input type="checkbox" id="sbCanli"> Canlı sayaç</label>
+   <label class="yatay" hidden><input type="checkbox" id="sbCanli"> Canlı sayaç</label>
    <label class="yatay" title="Her tuşta klavye sesi"><input type="checkbox" id="sbSesTus"> Klavye sesi</label>
    <label class="yatay" title="Süre işlerken kalabalık bir sınav salonundaki klavye sesleri çalar; sınav ortamına alışmak için"><input type="checkbox" id="sbSesSalon"> Sınav salonu sesi</label>
    <label>Salon sesi düzeyi<input type="range" id="sbSesDuzey" min="10" max="100" step="5" style="width:110px"></label>
@@ -1255,7 +1255,7 @@ var SBFONT={mono:'"Courier New",Courier,monospace',consolas:'Consolas,"Lucida Co
 var TURAD={zabit:'Zabıt kâtipliği',icra:'İcra kâtipliği',cte:'Cezaevi kâtipliği (büro personeli)'};
 function sbGorunum(){$('sbTur').value=TURAD[d.sinavTur]?d.sinavTur:'zabit';var m=$('sbMetin'),g=$('sbGiris');m.style.fontSize=g.style.fontSize=d.sbFont+'px';var ff=SBFONT[d.sbTip]||SBFONT.mono;m.style.fontFamily=g.style.fontFamily=ff;
  $('sbTip').value=d.sbTip;$('sbKlavye').value=d.sbKl==='F'||d.sbKl==='Q'?d.sbKl:'os';$('sbBicim').value=d.bicim;$('sbIsaret').checked=!!d.sbIsaret;$('sbSesTus').checked=!!d.sesTus;$('sbSesSalon').checked=!!d.sesSalon;$('sbSesDuzey').value=d.sesSalonDuzey==null?70:d.sesSalonDuzey;$('sbTakip').checked=!!d.sbTakip;$('sbCanli').checked=!!d.sbCanli;$('sbSureSec').value=String(d.sure);if($('sbSureSec').value!==String(d.sure)){var op=document.createElement('option');op.value=String(d.sure);op.textContent=d.sure+' dk';$('sbSureSec').appendChild(op);$('sbSureSec').value=String(d.sure);}
- document.querySelector('.sbSayi').style.visibility=d.sbCanli?'visible':'hidden';}
+ document.querySelector('.sbSayi').style.visibility='visible';}
 var sbSetK=null;
 function sbSetleri(){var l=kutuphane(),s=[],g={};l.forEach(function(x,i){var k=x.t==='cikmis'?'c'+x.b.slice(0,4):x.t;if(!g[k]){g[k]={k:k,ad:x.t==='cikmis'?'Çıkmış metinler '+x.b.slice(0,4):(x.t==='genel'?'Özgün metinler: Genel':'Özgün metinler: Adliye'),i:[]};s.push(g[k]);}g[k].i.push(i);});return s;}
 function sbSetIc(){var S=sbSetleri();for(var q=0;q<S.length;q++)if(S[q].k===sbSetK)return S[q].i;sbSetK=S[0].k;return S[0].i;}

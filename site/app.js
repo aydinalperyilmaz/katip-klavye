@@ -607,7 +607,7 @@ var SBFONT={mono:'"Courier New",Courier,monospace',consolas:'Consolas,"Lucida Co
 var TURAD={zabit:'Zabıt kâtipliği',icra:'İcra kâtipliği',cte:'Cezaevi kâtipliği (büro personeli)'};
 function sbGorunum(){$('sbTur').value=TURAD[d.sinavTur]?d.sinavTur:'zabit';var m=$('sbMetin'),g=$('sbGiris');m.style.fontSize=g.style.fontSize=d.sbFont+'px';var ff=SBFONT[d.sbTip]||SBFONT.mono;m.style.fontFamily=g.style.fontFamily=ff;
  $('sbTip').value=d.sbTip;$('sbKlavye').value=d.sbKl==='F'||d.sbKl==='Q'?d.sbKl:'os';$('sbBicim').value=d.bicim;$('sbIsaret').checked=!!d.sbIsaret;$('sbSesTus').checked=!!d.sesTus;$('sbSesSalon').checked=!!d.sesSalon;$('sbSesDuzey').value=d.sesSalonDuzey==null?70:d.sesSalonDuzey;$('sbTakip').checked=!!d.sbTakip;$('sbCanli').checked=!!d.sbCanli;$('sbSureSec').value=String(d.sure);if($('sbSureSec').value!==String(d.sure)){var op=document.createElement('option');op.value=String(d.sure);op.textContent=d.sure+' dk';$('sbSureSec').appendChild(op);$('sbSureSec').value=String(d.sure);}
- document.querySelector('.sbSayi').style.visibility=d.sbCanli?'visible':'hidden';}
+ document.querySelector('.sbSayi').style.visibility='visible';}
 var sbSetK=null;
 function sbSetleri(){var l=kutuphane(),s=[],g={};l.forEach(function(x,i){var k=x.t==='cikmis'?'c'+x.b.slice(0,4):x.t;if(!g[k]){g[k]={k:k,ad:x.t==='cikmis'?'Çıkmış metinler '+x.b.slice(0,4):(x.t==='genel'?'Özgün metinler: Genel':'Özgün metinler: Adliye'),i:[]};s.push(g[k]);}g[k].i.push(i);});return s;}
 function sbSetIc(){var S=sbSetleri();for(var q=0;q<S.length;q++)if(S[q].k===sbSetK)return S[q].i;sbSetK=S[0].k;return S[0].i;}
