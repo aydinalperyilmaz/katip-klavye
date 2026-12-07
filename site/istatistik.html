@@ -10,7 +10,7 @@
 <meta property="og:title" content="İstatistik | Kâtip Klavye">
 <meta property="og:description" content="Deneme geçmişiniz ve gelişim grafiğiniz.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="app.css?v=3b17fdcd">
+<link rel="stylesheet" href="app.css?v=c5b17083">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3022411226010684" crossorigin="anonymous"></script>
 </head>
 <body data-site="1" data-bolum="ist" >
@@ -50,6 +50,16 @@
    <p>3 dakika · en az 90 doğru kelime · hata oranı en çok %25. Gerçek sınav kurallarıyla, özgün metinlerle çalışın. Kayıt gerekmez.</p>
    <div class="satir" style="margin:0"><button class="btn sari" data-git="sinav">Sınav simülasyonunu başlat</button><button class="btn seffaf" data-git="hiz">1 dakikalık hız testi</button><button class="btn seffaf" data-git="ders">Klavye dersleri</button></div></div>
   <div class="sonuc" id="ozet"></div>
+ </div>
+ <div class="kart miniKart" id="miniKart">
+  <div class="miniUst"><div><h2>Klavye uçak oyunu · 20 saniyelik deneme</h2><p class="soluk" style="margin:4px 0 0">Harfe bastığınızda uçak kilitlenir, kelimeyi bitirdiğinizde vurulur. Telefonda alttaki tuşlarla oynanır.</p></div>
+   <div class="mkSec" role="group" aria-label="Klavye düzeni"><button type="button" data-mkl="F">F klavye</button><button type="button" data-mkl="Q">Q klavye</button></div></div>
+  <div class="miniSahne"><canvas id="miniTuval" width="760" height="300" aria-label="Klavye uçak oyunu"></canvas>
+   <div class="miniOrt" id="miniOrt">
+    <div id="miniGiris"><button type="button" class="btn sari" id="miniBasla">▶ Oyna</button><p>Yanıp sönen tuş, basmanız gereken harftir.</p></div>
+    <div id="miniSon" hidden><h3 id="miniSonuc" style="margin:0 0 4px;font-size:22px"></h3><p id="miniNot"></p><div class="satir"><button type="button" class="btn sari" id="miniTam">Tam oyuna devam et →</button><button type="button" class="btn seffaf" id="miniTekrar">Tekrar oyna</button></div></div>
+   </div></div>
+  <div class="miniKlv" id="miniKlv"></div>
  </div>
  <div class="iki">
   <div class="kart"><h2>Metin Kütüphanesi</h2>
@@ -422,7 +432,7 @@
 <div class="rk rk-alt" aria-hidden="true"><i>Reklam alanı · sayfa sonu 728×90</i></div></main>
 <footer>Kâtip Klavye bağımsız bir çalışma aracıdır; herhangi bir resmî kurumla bağlantısı yoktur. Özgün metinler çalışma amacıyla yazılmış kurgusal örneklerdir.<span id="cikNot" hidden> “Çıkmış” etiketli metinler Adalet Bakanlığı Personel Genel Müdürlüğünün yayımladığı uygulamalı sınav metinleridir.</span><p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="klavye-sinavi-degerlendirme-kriterleri.html">Hatalar nasıl sayılır?</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p></footer>
 <script src="veri-metinler.js?v=672fb9ac"></script>
-<script src="app.js?v=d76d03b6"></script>
+<script src="app.js?v=ae5bcac4"></script>
 <div class="rk rk-yan" aria-hidden="true"><i>Reklam alanı · yan sütun 300×600</i></div><div class="altBar" role="navigation" aria-label="Hızlı menü"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Ana Sayfa</a><a href="sinav-simulasyonu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6"/></svg>Sınav</a><a href="klavye-hiz-testi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/></svg>Hız Testi</a><a href="adliye-taban-puanlari.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>Tabanlar</a><button type="button" onclick="window.scrollTo(0,0);var n=document.querySelector('nav');if(n&&!n.classList.contains('acik'))document.getElementById('menuAc').click();"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button></div><script>if(/[?&]reklam=1/.test(location.search))document.body.classList.add('rkOn');</script>
 </body>
 </html>
