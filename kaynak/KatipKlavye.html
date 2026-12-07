@@ -1924,7 +1924,7 @@ yukle();if(!d.temaV){d.tema='koyu';d.temaV=1;kaydet();}if(!d.sesV){d.sesTus=fals
  if(bl==='ana')siraYukle();
  if(bl==='sinav'){if(st){sbSetK=st;sbMetinAc(sbSetIc()[0]);}else sinavAc();}else goster(bl);window.scrollTo(0,0);if(document.activeElement&&document.activeElement.blur&&(bl==='sinav'||bl==='hiz')&&window.innerWidth<960)document.activeElement.blur();})();
 
-/* ===== Ana sayfa: 20 saniyelik mini uçak oyunu ===== */
+/* ===== Ana sayfa: 20 saniyelik mini uçak oyunu (v2) ===== */
 (function(){var K=$('miniKart');if(!K)return;
 var cv=$('miniTuval'),g=cv.getContext('2d'),W=760,H=300,DPR=1,kl=d.klavye==='Q'?'Q':'F',m=null,raf=0,SURE=20,YILDIZ=[],HV=null,TUS={};
 function boyut(){var cw=cv.parentNode.clientWidth||760;if(cw<600){W=420;H=290;}else{W=760;H=300;}DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);YILDIZ=[];for(var i=0;i<46;i++)YILDIZ.push({x:Math.random()*W,y:Math.random()*H,z:0.3+Math.random()*0.9});}
