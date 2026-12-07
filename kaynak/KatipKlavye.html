@@ -293,16 +293,6 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
    <div class="satir" style="margin:0"><button class="btn sari" data-git="sinav">Sınav simülasyonunu başlat</button><button class="btn seffaf" data-git="hiz">1 dakikalık hız testi</button><button class="btn seffaf" data-git="ders">Klavye dersleri</button></div></div>
   <div class="sonuc" id="ozet"></div>
  </div>
- <div class="kart miniKart" id="miniKart">
-  <div class="miniUst"><div><h2>Klavye uçak oyunu · 20 saniyelik deneme</h2><p class="soluk" style="margin:4px 0 0">Harfe bastığınızda uçak kilitlenir, kelimeyi bitirdiğinizde vurulur. Telefonda alttaki tuşlarla oynanır.</p></div>
-   <div class="mkSec" role="group" aria-label="Klavye düzeni"><button type="button" data-mkl="F">F klavye</button><button type="button" data-mkl="Q">Q klavye</button></div></div>
-  <div class="miniSahne"><canvas id="miniTuval" width="760" height="300" aria-label="Klavye uçak oyunu"></canvas>
-   <div class="miniOrt" id="miniOrt">
-    <div id="miniGiris"><button type="button" class="btn sari" id="miniBasla">▶ Oyna</button><p>Yanıp sönen tuş, basmanız gereken harftir.</p></div>
-    <div id="miniSon" hidden><h3 id="miniSonuc" style="margin:0 0 4px;font-size:22px"></h3><p id="miniNot"></p><div class="satir"><button type="button" class="btn sari" id="miniTam">Tam oyuna devam et →</button><button type="button" class="btn seffaf" id="miniTekrar">Tekrar oyna</button></div></div>
-   </div></div>
-  <div class="miniKlv" id="miniKlv"></div>
- </div>
  <div class="iki">
   <div class="kart"><h2>Metin Kütüphanesi</h2>
    <p class="soluk" style="margin-top:-6px"><b>İşaretli:</b> yazdığınız kelime renklenir, çalışma içindir. <b>Deneme:</b> işaretleme yoktur, gerçek sınav gibidir.</p>
@@ -316,6 +306,16 @@ body.sinavmod .sbUst{margin-bottom:12px;padding-bottom:10px;border-bottom:2px so
    <div class="kart"><h2>Resmî metinle çalış</h2><p class="soluk" style="margin-top:-6px">Bakanlığın yayımladığı metni yapıştırıp sınav biçiminde çalışın.</p><button class="btn gri kucuk" data-git="sinavayar">Kendi metnimi yapıştır</button></div>
    <div class="kart" id="siraKart" hidden><h2>Bu haftanın en iyileri</h2><p class="soluk" style="margin-top:-6px">3 dakikalık sınav simülasyonunda doğru kelime sayısı. Sonuçlar kullanıcıların kendi denemeleridir, doğrulanmamıştır. Her pazartesi sıfırlanır.</p><ol id="siraListe" style="margin:0;padding-left:22px;line-height:1.9"></ol><p class="soluk" id="siraAlt" style="margin-bottom:0"></p></div>
   </div>
+ </div>
+ <div class="kart miniKart" id="miniKart">
+  <div class="miniUst"><div><h2>Klavye uçak oyunu · 20 saniyelik deneme</h2><p class="soluk" style="margin:4px 0 0">Harfe bastığınızda uçak kilitlenir, kelimeyi bitirdiğinizde vurulur. Telefonda alttaki tuşlarla oynanır.</p></div>
+   <div class="mkSec" role="group" aria-label="Klavye düzeni"><button type="button" data-mkl="F">F klavye</button><button type="button" data-mkl="Q">Q klavye</button></div></div>
+  <div class="miniSahne"><canvas id="miniTuval" width="760" height="300" aria-label="Klavye uçak oyunu"></canvas>
+   <div class="miniOrt" id="miniOrt">
+    <div id="miniGiris"><button type="button" class="btn sari" id="miniBasla">▶ Oyna</button><p>Yanıp sönen tuş, basmanız gereken harftir.</p></div>
+    <div id="miniSon" hidden><h3 id="miniSonuc" style="margin:0 0 4px;font-size:22px"></h3><p id="miniNot"></p><div class="satir"><button type="button" class="btn sari" id="miniSinav">Sınav denemesi yap →</button><button type="button" class="btn seffaf" id="miniTam">Tam oyun</button><button type="button" class="btn seffaf" id="miniTekrar">Tekrar</button></div></div>
+   </div></div>
+  <div class="miniKlv" id="miniKlv"></div>
  </div>
  <div class="bolum">Çalışmalar</div>
  <div class="izgara">
@@ -1937,7 +1937,7 @@ function gemiEkle(){var hv=havuz(),w,n=0,ilk=m.gemi.map(function(x){return x.k.c
  m.gemi.push({k:w,i:0,s:s,x:W+30,y:58+s*((H-110)/3),v:(W-130)/(7+Math.random()*1.5),t:Math.random()*6});}
 function patla(x,y,r){for(var i=0;i<16;i++){var a=Math.random()*6.28,h=60+Math.random()*160;m.parca.push({x:x,y:y,vx:Math.cos(a)*h,vy:Math.sin(a)*h,s:0.6,r:r});}}
 function basla(){boyut();cancelAnimationFrame(raf);m={calis:true,t:0,son:performance.now(),gemi:[],hedef:null,vur:0,kalkan:3,dogan:0.3,parca:[],lazer:[],hata:0,sars:0};$('miniOrt').hidden=true;try{d.klavye=kl;kaydet();}catch(e){}raf=requestAnimationFrame(dongu);}
-function bitir(){m.calis=false;cancelAnimationFrame(raf);ciz();ipucu();var hz=Math.round(m.vur/(Math.max(m.t,5)/60));$('miniSonuc').textContent=m.vur+' uçak vurdunuz';$('miniNot').innerHTML=(m.kalkan<=0?'Kalkanınız düştü. ':'')+'Yaklaşık hızınız dakikada <b>'+hz+'</b> kelime. Sınav barajı dakikada 30 kelime. Tam oyunda tuşları bölüm bölüm öğrenirsiniz.';$('miniGiris').hidden=true;$('miniSon').hidden=false;$('miniOrt').hidden=false;}
+function bitir(){m.calis=false;cancelAnimationFrame(raf);ciz();ipucu();var hz=Math.round(m.vur/(Math.max(m.t,5)/60));$('miniSonuc').textContent=m.vur+' uçak vurdunuz';$('miniNot').innerHTML=(m.kalkan<=0?'Kalkanınız düştü. ':'')+'Yaklaşık hızınız dakikada <b>'+hz+'</b> kelime. Sınav barajı dakikada 30 kelime: gerçek sınav koşullarında kendinizi deneyin.';$('miniGiris').hidden=true;$('miniSon').hidden=false;$('miniOrt').hidden=false;}
 function harf(c){if(!m||!m.calis)return;if(!m.hedef){var a=null;m.gemi.forEach(function(x){if(x.k.charAt(0)===c&&x.x<W+10&&(!a||x.x<a.x))a=x;});if(!a){m.hata=0.3;parla(c,'hata');return;}m.hedef=a;}
  var h=m.hedef;if(h.k.charAt(h.i)===c){h.i++;parla(c,'bas');m.lazer.push({x:h.x,y:h.y,s:0.12});if(h.i>=h.k.length){patla(h.x,h.y,'#ffd24a');m.vur++;m.gemi.splice(m.gemi.indexOf(h),1);m.hedef=null;}}else{m.hata=0.3;parla(c,'hata');}ipucu();}
 function dongu(now){if($('ana').hidden){m.calis=false;$('miniGiris').hidden=false;$('miniSon').hidden=true;$('miniOrt').hidden=false;return;}var dt=Math.min(0.05,(now-m.son)/1000);m.son=now;m.t+=dt;
@@ -1960,7 +1960,7 @@ function ciz(){var t=m?m.t:0;g.save();if(m&&m.sars>0)g.translate((Math.random()-
  g.restore();}
 K.addEventListener('pointerdown',function(e){var b=e.target.closest('[data-mk]');if(!b)return;e.preventDefault();if(!m||!m.calis)return;harf(b.getAttribute('data-mk'));});
 K.addEventListener('click',function(e){var b=e.target.closest('[data-mkl]');if(b){kl=b.getAttribute('data-mkl');try{d.klavye=kl;kaydet();}catch(x){}klvKur();return;}var id=e.target.id;
- if(id==='miniBasla'||id==='miniTekrar')basla();else if(id==='miniTam'){try{d.klavye=kl;kaydet();}catch(x){}goster('oyun');if(typeof uHaritaAc==='function')uHaritaAc();var uk=$('uKart');if(uk)uk.scrollIntoView({behavior:'smooth',block:'start'});}});
+ if(id==='miniBasla'||id==='miniTekrar')basla();else if(id==='miniSinav'){try{d.klavye=kl;kaydet();}catch(x){}goster('sinav');window.scrollTo(0,0);}else if(id==='miniTam'){try{d.klavye=kl;kaydet();}catch(x){}goster('oyun');if(typeof uHaritaAc==='function')uHaritaAc();var uk=$('uKart');if(uk)uk.scrollIntoView({behavior:'smooth',block:'start'});}});
 document.addEventListener('keydown',function(e){if(!m||!m.calis||$('ana').hidden||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='Backspace'){e.preventDefault();if(m.hedef){m.hedef.i=0;m.hedef=null;ipucu();}return;}
  var c=null;if(e.code){for(var r=0;r<3;r++){var i=KOD[r].indexOf(e.code);if(i>=0){c=DUZEN[kl][r].charAt(i)||null;break;}}}if(!c&&e.key&&e.key.length===1)c=e.key.toLocaleLowerCase('tr');if(!c||!/[a-zçğıöşü]/.test(c))return;e.preventDefault();harf(c);});
 addEventListener('resize',function(){if(!m||!m.calis){boyut();ciz();}});
