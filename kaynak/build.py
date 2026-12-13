@@ -26,7 +26,7 @@ def nav_yap(aktif):
     ek=''.join('<a href="%s"%s>%s<span class="nl">%s</span>%s</a>'%(h,' class="on" aria-current="page"' if aktif==h else '',ik(p),t,r) for h,p,t,r in [('adliyeler.html','M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z','İllere Göre Tabanlar',''),('zabit-katipligi-alimi-sartlar-ve-surec.html','M9 11l2 2 4-4M5 4h14v16H5z','Alım Şartları',''),('klavye-sinavi-degerlendirme-kriterleri.html','M5 4h14v16H5zM9 9h6M9 13h6M9 17h3','Hata Nasıl Sayılır?','<span class="nr">Yeni</span>'),('zabit-katipligi-sozlu-sinav-sorulari.html','M4 5h16v11H9l-5 4z','Sözlü Sorular','<span class="nr">Yeni</span>')])
     x=re.sub(r'(<a data-s="taban".*?</a>)',lambda m:m.group(1)+ek,x,count=1,flags=re.S)
     return x.replace('<div class="logo" data-git="ana" style="cursor:pointer">','<a class="logo" href="index.html" style="text-decoration:none;color:#fff">').replace('</small></b></div>\n <button id="menuAc"','</small></b></a>\n <button id="menuAc"')
-YASAL='<p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="klavye-sinavi-degerlendirme-kriterleri.html">Hatalar nasıl sayılır?</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
+YASAL='<p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="klavye-sinavi-degerlendirme-kriterleri.html">Hatalar nasıl sayılır?</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a> · <a href="adliyeler.html">Adliye ve il tabanları</a> · <a href="2026-icra-katipligi-taban-puanlari.html">2026 icra kâtipliği tabanları</a></p><p><a href="hakkinda-ve-iletisim.html">Hakkında ve iletişim</a> · <a href="gizlilik-ve-cerez.html">Gizlilik ve çerez politikası</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a></p>'
 u=json.loads(re.search(r'var u=(\[.*?\]);var o=\[\]',veri_js,re.S).group(1))
 def sade(t): 
     t=t.lower().replace('i̇','i'); return re.sub(r'[^a-zçğıöşüâîû\s]','',t)
@@ -60,7 +60,7 @@ ekle('kelime-egzersizi.html','kelime','Kelime Egzersizi: Sınav Metinlerinde En 
 ekle('zayif-tus-ve-kelime.html','hata','Zayıf Tuş ve Hatalı Kelime Çalışması | Kâtip Klavye','En çok hata yaptığınız tuşları ve kelimeleri görün; yalnızca onlarla çalışın.','Zayıf tuş ve kelime çalışması','<p>Her denemede yanlış bastığınız tuşlar ve yanlış yazdığınız kelimeler burada birikir. Klavye haritası hangi harflerde zorlandığınızı gösterir; tek düğmeyle yalnızca o harfleri içeren kelimelerle çalışırsınız.</p>')
 ekle('hizli-okuma.html','okuma','Hızlı Okuma Testi ve Kelime Akışı Egzersizi | Kâtip Klavye','Okuma hızınızı ölçün ve kelime akışı egzersiziyle geliştirin. Metni hızlı okuyan, hızlı yazar.','Hızlı okuma','<p>Klavye sınavında metni gözle takip edip yazarsınız; okuma hızınız yazma hızınızı doğrudan etkiler. Okuma hızı testi dakikada kaç kelime okuduğunuzu ölçer, kelime akışı egzersizi gözünüzü hızlı okumaya alıştırır.</p>')
 ekle('klavye-oyunlari.html','oyun','Klavye Oyunları: Uzay Savunması ve Adliye Rallisi | Kâtip Klavye','Oynarken klavye öğrenin: bölüm bölüm ilerleyen Uzay Savunması ve sınav metniyle yarışılan Adliye Rallisi. F ve Q klavye.','Klavye oyunları','<p>Uzay Savunması’nda harfleri sırayla öğrenir, kelimeleri yazarak bölüm geçersiniz. Adliye Rallisi’nde sınav metnini kesintisiz yazarak 15 kelimeden 140 kelimeye kadar hızlanan rakiplerle yarışırsınız.</p>')
-ekle('adliye-taban-puanlari.html','taban','Hangi Adliye Kaç Kelime ve Kaç KPSS ile Kapattı? | Kâtip Klavye','Zabıt ve icra kâtipliği alımlarında adliyelere göre klavye taban kelime sayıları ve KPSS taban puanları. Kelime sayınızı yazın, nerelere yettiğini görün.','Hangi adliye kaç kelime ve kaç KPSS ile kapattı?','<p>Bu tablo, geçmiş alımlarda her adliyeye giren son adayın klavye kelime sayısını ve KPSS puanını gösterir. Rakamlar resmî değildir; adayların bildirdiği sonuçlardan derlenmiştir. Kesin bilgi için başvurduğunuz adalet komisyonunun ilanına bakın.</p><p>Her adliyenin kendi sayfası da var: <a href="adliyeler.html">adliyelere göre taban kelime ve KPSS puanları</a>.</p>')
+ekle('adliye-taban-puanlari.html','taban','Hangi Adliye Kaç Kelime ve Kaç KPSS ile Kapattı? | Kâtip Klavye','Zabıt ve icra kâtipliği alımlarında adliyelere göre klavye taban kelime sayıları ve KPSS taban puanları. Kelime sayınızı yazın, nerelere yettiğini görün.','Hangi adliye kaç kelime ve kaç KPSS ile kapattı?','<p>Bu tablo, geçmiş alımlarda her adliyeye giren son adayın klavye kelime sayısını ve KPSS puanını gösterir. Rakamlar resmî değildir; adayların bildirdiği sonuçlardan derlenmiştir. Kesin bilgi için başvurduğunuz adalet komisyonunun ilanına bakın.</p><p>Her adliyenin kendi sayfası da var: <a href="adliyeler.html">adliyelere göre taban kelime ve KPSS puanları</a>. İcra kâtipliği için: <a href="2026-icra-katipligi-taban-puanlari.html">2026 icra kâtipliği taban kelime ve KPSS puanları (65 komisyon)</a>.</p>')
 ekle('araclar.html','arac','Kâtiplik Sınavı Araçları: Baraj Hedefi, Hız Çevirici, Kalan Gün | Kâtip Klavye','Baraja ne kadar kaldığını görün, kelime hızını vuruşa çevirin, sınava kalan günü sayın.','Araçlar','<p>Baraj hedefi son sınav denemelerinizin ortalamasını barajla karşılaştırır. Hız çevirici dakikadaki kelime sayısını 3 dakikalık toplama ve yaklaşık vuruşa çevirir.</p>')
 ekle('istatistik.html','ist','İstatistik | Kâtip Klavye','Deneme geçmişiniz ve gelişim grafiğiniz.','İstatistik','',idx=False)
 ekle('ayarlar.html','ayar','Ayarlar | Kâtip Klavye','Klavye düzeni, süre, baraj ve görünüm ayarları.','Ayarlar','',idx=False)
@@ -282,6 +282,90 @@ yasal('klavye-sinavi-degerlendirme-kriterleri.html','Klavye Sınavında Hatalar 
 ADL_URL.append('klavye-sinavi-degerlendirme-kriterleri.html')
 _p=os.path.join(CIKTI,'adliyeler.html');_t=open(_p,encoding='utf-8').read().replace('<ul style="columns:2','<p><b>İllere göre:</b> '+_ilL+'</p><p><a href="zabit-katipligi-alimi-sartlar-ve-surec.html">Alım şartları ve süreç</a> · <a href="zabit-katipligi-sozlu-sinav-sorulari.html">Sözlü sınav soruları</a></p><ul style="columns:2',1);open(_p,'w',encoding='utf-8').write(_t)
 
+# ---- 2026 icra kâtipliği taban sayfası
+ICRA26_R="""Adana|6|127|TC|TC|TC
+Afyonkarahisar|1|115|81.34|80.82|79.62
+Ağrı|1|TC|82.83|80.64|76.6
+Aksaray|1|139|80.96|80.52|78.68
+Ankara|31|139|81.51|80.04|79.97
+Antalya|21|137|77.2|76.27|77.26
+Ardahan|3|134|73.03|73.67|73.26
+Artvin|4|125|73.19|73.7|74.28
+Aydın|7|TC|75.86|75.39|76.3
+Balıkesir|13|130|76.49|74.63|75.59
+Batman|2|97|78.42|82.2|78.09
+Bilecik|4|134|74.55|74.71|74.86
+Bingöl|3|TC|78.59|78.65|76.46
+Bitlis|3|110|77.79|75.76|73.6
+Bolu|2|122|78.35|77.72|78.88
+Burdur|1|112|80.36|77.42|79.32
+Bursa|20|139|78.5|77.42|77.07
+Çanakkale|7|122|71.31|73.28|73.67
+Çankırı|2|TC|78.54|78.3|77.8
+Denizli|9|129|79.16|75.44|76.86
+Diyarbakır|23|126|79.62|79.5|76.89
+Edirne|3|TC|73.07|72.61|72.15
+Erzincan|3|109|77.14|76.18|76.61
+Erzurum|3|134|84.28|79.29|79.49
+Eskişehir|1|132|85.58|82.13|81.5
+Gaziantep|2|104|82.96|82.73|81.67
+Giresun|2|123|78.03|77.73|80.22
+Hakkari|1|TC|80.21|81.5|75.27
+Hatay|6|124|78.47|79.51|77.91
+Iğdır|2|110|75.9|78.44|74.24
+Isparta|2|TC|80.09|76.43|77.55
+Bakırköy|80|130|70|70|70
+Gaziosmanpaşa|15|125|TC|TC|TC
+İstanbul|200|134|TC|TC|TC
+İstanbul Anadolu|191|135|70|70.42|70
+Küçükçekmece|15|124|70.06|72.09|70.48
+İzmir|34|135|76.73|75.89|75.88
+Kahramanmaraş|2|110|81.51|81.36|80.6
+Kars|3|122|74.53|77.57|75.14
+Kastamonu|2|TC|78.04|77.62|78.37
+Kırklareli|6|121|70.03|70.1|70.2
+Kilis|1|131|81.81|78.77|78.87
+Kocaeli|12|133|74.78|74.62|74.51
+Konya|5|118|81.32|79.76|79.91
+Kütahya|1|112|79.73|77.9|80.48
+Manisa|7|133|79.29|78.51|79.01
+Mardin|12|113|72.32|76.42|73.36
+Mersin|5|TC|TC|TC|TC
+Muğla|14|132|74.93|73.93|74.42
+Muş|2|105|78.6|77.33|75.24
+Nevşehir|3|140|79.39|79.72|80.29
+Niğde|4|139|79.39|77.43|76.95
+Ordu|5|120|79.85|80.95|80.89
+Rize|1|131|79.92|79.88|79.36
+Sakarya|8|133|77.16|75.86|75.7
+Siirt|1|TC|80.61|82.05|76.73
+Sivas|3|97|80.65|80.81|80.12
+Şanlıurfa|37|128|77.02|77.7|75.38
+Şırnak|4|113|73.34|78.41|74.32
+Tekirdağ|14|131|73.84|73.03|73.93
+Trabzon|6|123|78.13|76.62|80.07
+Uşak|1|TC|80.09|80.85|80.7
+Van|13|115|78.2|77.47|75.1
+Yozgat|2|119|80.83|79.59|77.46
+Zonguldak|2|TC|77.88|79.41|79.02"""
+def _icra26():
+    V=[l.split('|') for l in ICRA26_R.splitlines()]
+    def h(x): return '<td class="soluk">—</td>' if x=='TC' else '<td>%s</td>'%x
+    sat=''.join('<tr data-k="%s"><td><b>%s</b></td><td>%s</td>%s%s%s%s</tr>'%(v[2] if v[2]!='TC' else '',html.escape(v[0]),v[1],h(v[2]).replace('<td>','<td><b>').replace('</td>','</b></td>') if v[2]!='TC' else h(v[2]),h(v[3]),h(v[4]),h(v[5])) for v in V)
+    g=('<h1>2026 icra kâtipliği taban kelime ve KPSS puanları</h1>'
+     '<p>Adalet Bakanlığının 2026 yılında yaptığı 900 kişilik sözleşmeli icra kâtibi alımında 65 adalet komisyonunun kontenjanı, uygulamalı sınavda son yerleşen adayın 3 dakikada yazdığı doğru kelime sayısı ve lise (P94), ön lisans (P93), lisans (P3) KPSS taban puanları aşağıda. Başvuru için KPSS şartı 70 puandı.</p>'
+     '<p>En yüksek kelime tabanı Nevşehir\'de 140, en düşük Batman ve Sivas\'ta 97 oldu. Kontenjanın 501\'i İstanbul\'daki beş komisyondaydı; orada KPSS tabanı 70\'e kadar indi, eleyen klavye oldu.</p>'
+     '<h2>Kelimen kaç komisyona yeterdi?</h2><div class="satir"><label>3 dakikada yazdığın doğru kelime<input type="number" id="ikK" min="0" max="400" placeholder="örnek: 125"></label></div><p id="ikS" class="okuma">Kelime sayını yaz; 2026 tabanlarıyla karşılaştıralım. Bilmiyorsan önce <a href="sinav-simulasyonu.html">3 dakikalık sınav denemesi</a> yap.</p>'
+     '<div class="satir"><label>Komisyon ara<input type="search" id="ikA" placeholder="örnek: Bursa"></label></div>'
+     '<div style="overflow-x:auto"><table id="ikT"><tr><th>Komisyon</th><th>Kontenjan</th><th>Taban kelime</th><th>Lise P94</th><th>Ön lisans P93</th><th>Lisans P3</th></tr>'+sat+'</table></div>'
+     '<p class="soluk">— : komisyon bu veriyi paylaşmadı.</p>'+UYARI+
+     '<p><a class="btn" href="sinav-simulasyonu.html">Ücretsiz sınav denemesi yap</a> <a class="btn gri" href="adliye-taban-puanlari.html">Zabıt kâtipliği tabanları</a></p>'
+     '<script>(function(){var T=document.getElementById("ikT"),R=[].slice.call(T.rows,1);document.getElementById("ikA").addEventListener("input",function(){var q=this.value.toLocaleLowerCase("tr");R.forEach(function(r){r.style.display=r.cells[0].textContent.toLocaleLowerCase("tr").indexOf(q)<0?"none":"";});});'
+     'document.getElementById("ikK").addEventListener("input",function(){var n=Number(this.value)||0,s=document.getElementById("ikS"),y=[],t=0;R.forEach(function(r){var k=Number(r.getAttribute("data-k"));if(!k)return;t++;r.style.background="";if(n&&n>=k){y.push(r.cells[0].textContent);r.style.background="rgba(21,122,60,.13)";}});if(!n){s.textContent="Kelime sayını yaz.";return;}'
+     's.innerHTML="<b>"+t+" komisyonun "+y.length+" tanesinde</b> tabanı geçiyordun"+(y.length?" (yeşil satırlar).":". En düşük taban 97 kelimeydi; <a href=\\"sinav-simulasyonu.html\\">sınav denemesiyle</a> çalış.");});})();</script>')
+    yasal('2026-icra-katipligi-taban-puanlari.html','2026 İcra Kâtipliği Taban Kelime ve KPSS Puanları (65 Komisyon) | Kâtip Klavye','2026 icra kâtipliği alımında 65 adalet komisyonunun kontenjanı, taban kelime sayısı ve P94, P93, P3 KPSS taban puanları. Kelimeni yaz, kaç komisyona yettiğini gör.',g)
+    ADL_URL.append('2026-icra-katipligi-taban-puanlari.html')
+_icra26()
 # ---- memur maaşı sayfası (maas.katipklavyesi.com gömülü)
 MAAS_GOVDE=('<h1>Memur maaşın ne eder?</h1><p>Maaşını yaz; kaç gram altın, kaç dolar ettiğini, Ocak\'tan beri enflasyon karşısında ne kadar eridiğini ve 2027 zammının neyi karşılayacağını gör. '
  'Hazır düğmelerde en düşük memur maaşı (aile yardımı dahil, Temmuz 2026: 70.224 TL), en düşük emekli aylığı ve asgari ücret var; kendi maaşını da yazabilirsin. Yazdığın rakam yalnızca kendi tarayıcında kalır.</p>'
